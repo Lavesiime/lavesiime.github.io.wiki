@@ -7,21 +7,23 @@ This is a work-in-progress handbook for RetroScript V4. As such, please note tha
 
 ### About RSDK
 
-The Retro Engine Software Development Kit (Retro-Engine or RSDK) is a primarily 2D game engine with many “old-school” graphics effects, including palette-based graphics and functionality akin to “Mode 7” on the SNES. RSDKv3, the 3rd version which was previously thought to be RSDKV2, was only used in the Sonic CD (2011) remaster. Then, the engine was then upgraded to RSDKv4, previously thought to be RSDKvB, for the Sonic 1 and 2 mobile remasters and likely the Sonic 3 proof-of-concept, using an updated version of RetroScript with more built-ins. Mania uses RSDKv5, the latest officially used version of RSDK, which uses a transpilable version of RetroScript. Versioning for RSDK
-has followed the editor’s version since v3. RetroScript remains officially unnamed, though it was previously confused with TaxReciept, which was Retro-Sonic's bytecode.
+The Retro Engine Software Development Kit (Retro-Engine or RSDK) is a primarily 2D game engine with many “old-school” graphics effects, including palette-based graphics and functionality akin to “Mode 7” on the SNES. The dubbed the Retro Sonic Engine, the first game made with the RSDK was Retro-Sonic in 2020. Then, the engine was later upgraded in 2021 to be used in Sonic Nexus. RSDKv3, the 3rd version which was previously thought to be RSDKV2, was only used in the Sonic CD (2011) remaster. Then, the engine was then upgraded to RSDKv4, previously thought to be RSDKvB, for the Sonic 1 and 2 mobile remasters and likely the Sonic 3 proof-of-concept, using an updated version of RetroScript with more built-ins. Mania uses RSDKv5, the latest officially used version of RSDK, which uses a transpilable version of RetroScript. Versioning for RSDK has followed the editor’s version since v3. RetroScript remains officially unnamed, though it was previously confused with TaxReciept, which is Retro-Sonic's bytecode.
 
 ### About RetroScript
 
-RetroScript’s syntax is similar to that of Visual Basic or Python. It does not use semicolons or braces and instead uses line breaks to mark expression endings. Because of it being a scripting language, it offers many benefits compared to a typical language such like C:
+RetroScript V4 is the scripting language used in RSDKV4, or the version of the Retro Engine to first be released in 2013. It is a simple object-oriented language with a somewhat syntax similar to that of Visual Basic or Python. Because of it being a scripting language, it offers many benefits compared to a typical language such like C:
 
 - Scripts are recompiled when a stage is loaded/restarted
   - Changes are incredibly easy to make and test almost instantly
 - Specifically designed to create object code, making it easy to create objects
 
-However, because of this, there are also many drawbacks which add a challenge to more experienced programmers:
+<!-- However, because of this, there are also many drawbacks which can add a challenge for more experienced programmers: -->
+As with any programming language, it is important to know the formatting of RetroScript and how the syntax works. Although it is similair to other programming languages, there are also small things to note, such as:
 
-<!-- TODO: Below is incorrect, needs updating. Mainly first point (static values) and second point (menus) -->
+<!-- TODO: Below is incorrect, needs updating. Mainly customvariables point (static values) and int types point (menus) -->
 
+- Line breaks are regarded as the end of a code line
+  - Semicolons are only to be used in static variable declarations, using them as a line break will not work
 - Custom variables cannot be defined. One must use the temporary built-in variables (discussed later in the handbook)
 - There are no data types other than integers. No decimal places (floats) or strings can be stored, except for passing some string constants to some built-in functions
 - User-defined functions cannot be passed any parameters. All variables are however kept the same, so it is possible to use the built-in variables as a “passing” method
@@ -31,7 +33,7 @@ However, because of this, there are also many drawbacks which add a challenge to
 
 ### Mathematics
 
-As previously mentioned, you cannot have more than 1 arithmetic expression in one line and they all must be done one by one. There can only ever be 1 variable on the right and another on the left. Because of this, the list of mathematical arithmetic operators is limited to the following assignment operators:
+As previously mentioned, you can only have 1 single arithmetic expression in a line. There can only ever be 1 variable on the right and another on the left. This means that, for complex calculations, each operation must all be done one by one. The list of mathematical arithmetic operators is limited to the following assignment operators:
 - `=` - regular assignment
 - 4-function
   - `+=` -- addition
@@ -46,8 +48,8 @@ As previously mentioned, you cannot have more than 1 arithmetic expression in on
   - `|=` - OR
   - `^=` - XOR
 - Unary
-  - `++` - used as Variable++, equivalent to Variable += 1
-  - `--` - used as Variable--, equivalent to Variable -= 1
+  - `++` - used as `Variable++`, equivalent to `Variable += 1`
+  - `--` - used as `Variable--`, equivalent to `Variable -= 1`
 
 ### Examples
 
@@ -78,12 +80,9 @@ i += 2 //i is 17
 
 </td>
 </tr>
-<tr>
-<td>
-</td>
-<td>
-</td>
-</tr>
+
+<!-- Empty row -->
+
 <tr>
 <td>
 
@@ -134,7 +133,7 @@ Since RetroScript does not use braces, there are specific keyword pairs that get
 - Foreach statements:
   - `foreach (objectType, store, type)`
     - iterates every object of type `objectType` and sets `store` to the object’s slotID
-      - recomended to use `TypeName[objectName]`rather than numerical types
+      - recommended to use `TypeName[objectName]`rather than numerical types
       - object type can be `0` go through all objects
     - `type` is either `ALL_ENTITIES` or `ACTIVE_ENTITIES`
   - `next` - use as the “ending brace"
@@ -306,9 +305,12 @@ Events are easily thought of as “default functions” and are all called perio
 - `ObjectDraw` - Called once every frame per object if priority allows for it, see priority notes. The ordering is based on the value of `object.drawOrder`
 - `ObjectStartup` - Called once per object type and once when the stage loads. Used for loading assets and sprite frames
 
+<!-- TODO: enum section sounds bad -->
+
 There are also a couple of editor-related events available. They are never called in-game and are only used by external editors, such as RetroED or the official RSDK editor. It is not necessary to have these present in objects, but it is highly recommended.
 - `RSDKDraw` - Similar to `ObjectDraw`, used by the program to draw each object
 - `RSDKLoad` - Similar to `ObjectStartup`, used by the program to load any assets and sprite frames needed in order to draw the object
+<!-- - `RSDKEdit` - Used to set bonus stuff WIP -->
 
 ### Functions
 
@@ -367,13 +369,36 @@ end function
 <!-- TODO: could probably look better -->
 
 RetroScript v4 has 1 preprocessor directive that is available to use. this preprocessor directives are as follows:
-- `#platform: [type]` [...] `#endplatform` - Skips over lines of code if type does not match with what the bytecode is being compiled for. `[type]` can be:
-  - `STANDARD` or `MOBILE`
-  - `SW_RENDERING` or `HW_RENDERING`
-  - `USE_F_FEEDBACK` or `NO_F_FEEDBACK`
-  - `USE_NETWORKING`
-  - `USE_DECOMP`
-  - `USE_MOD_LOADER`
+- `#platform: [type]` [...] `#endplatform`
+This will skip over any lines of code inbetween the two statements if the type does does match what the code is being compiled for.
+
+The types for it are...
+
+### `STANDARD` | `MOBILE`
+
+The only type that truly is for platforms, this is used to differentiate between different platforms the game may be running on. This can be used for things such as handling input, where it's necesary to decide whether to take touchscreen or gamepad input.
+
+It's recommended to use `engine.deviceType` with `RETRO_STANDARD`/`RETRO_MOBILE` instead, as that runs via normal code and will run across different systems correctly, even after compilation.
+
+### `SW_RENDERING` | `HW_RENDERING`
+
+For software rendering and hardware rendering, respectively. It is normally not needed to change things based on current renderer, as even mobile phones are now powerful enough to run software rendering. However, these platform flags are still here, just in case.
+
+### `USE_F_FEEDBACK` | `NO_F_FEEDBACK`
+
+For whether haptic feedback is enabled or not. Although these exist, there isn't much use to these, either, as there are no haptic feedback functions actually available.
+
+### `USE_NETWORKING`
+
+Used to determine if RSDK networking is enabled or not. Normally used for multiplayer, although it can also be used for other things.
+
+### `USE_DECOMP`
+
+A platform flag for code meant to be used specifically for the Retro Engine V4 decompilation. Currently, this is the only public place with the RetroScript V4 compiler, but this platform flag is here in case another compiler comes in the future.
+
+### `USE_MOD_LOADER`
+
+A platform flag also meant for the Retro Engine V4 decompilation, this one is used set to true if the mod loader is enabled. The mod loader being enabled itself isn't too major of a thing, but it also brings several features of its own which are discussed later in this document.
 
 ## Variables
 
@@ -386,29 +411,98 @@ RetroScript v4 has 3 formats for extra variables that are available to use. Thes
   - Example: `public value myValue = 0` would create the value `myValue` with a default value of `0` and allow any other objects compiled after this one to access the value.
 - `[public]/[private] table [name] [values]` [...] `end table` - Creates a new table and fills the table with any values it reads until it hits the `end table` keyword. Values should be separated by either a `,` character or a newline. Having both after an entry will cause an empty entry in between.
 
-## Built-ins
+## Audio
 
-### Audio
+Music is in the stored in `ogg` format, with a sample rate of `44100`. In order to use a custom music track during gameplay, all that is needed is for the file to be present in the `Data/Music/` directory. Only one music track can play at a time, but operations such as fading out, stopping, or swapping can be preformed during playback.
 
-| Function/Variable | Description
-|-|-
-| `music.volume` | Current master volume for music
-| `music.currentTrack` | Currently playing music track ID. Read only, but can be changed with `PlayMusic()`
-| `music.position` | Position of currently playing music
-| `engine.bgmVolume` | BGM volume (ranges from 0-100), combined with music.volume to get the final output volume
-| `engine.sfxVolume` | Sound FX Volume (ranges from 0-100)
-| `SetMusicTrack(string filePath,`<br>` int trackID, int loopPoint)` | Loads the ogg music file `from Data/Music/[filePath]` into the `trackList` slot `trackID`,<br> with a loop point of loopPoint (0 = no loop, 1 = loop from start, anything else is the sample to loop from)
-| `PlayMusic(int trackID)` | Plays the music track loaded into the slot `trackID`
-| `StopMusic()` | Stops the music track currently playing
-| `PauseMusic()` | Pauses the music track currently playing
-| `ResumeMusic()` | Resumes the music track previously paused by PauseMusic()
-| `SwapMusicTrack(string filePath,` <br> `int trackID, int loopPoint, int ratio)` | Works similar to `SetMusicTrack()` & `PlayMusic()` but starts at a position based on `ratio`.<br> ratio is using an `8000`-based value, so `8000` = 1.0 music speed, `4000` = 0.5, etc. Normally used for speed shoes
-| `SfxName[name]` | This can be used to get the ID of an SFX based on its name <br>(e.x `Jump.wav` has an sfxID of 0, so using SfxName[Jump] would be the same as using 0)
-| `PlaySfx(int sfx, int loopCnt)` | Plays the sfx with index of sfx in gameconfig + stageconfig `loopCnt` times<br>(recommended to use `SfxName[]`)
-| `StopSfx(int sfx)` | Stops the sfx with index of `sfx` in gameconfig + stageconfig<br>(recommended to use `SfxName[]`)
-| `SetSfxAttributes(int sfx,`<br>`int loopCnt, int pan)` | Sets the amount of times for `sfx` to loop `loopCnt` times (-1 to leave it unchanged) and the panning of sfx to pan<br>(-100 to 100 for left to right, with 0 being balanced)<br>(recommended to use `SfxName[]`)
+### `SetMusicTrack(string filePath, int trackID, int loopPoint)`
 
-### Drawing
+- Takes the music track located at `filePath` and assigns it to ID `trackID` with a loop point of `loopPoint`
+- `loopPoint` is track loop point
+  - 0 is used to signify no loop, 1 is used to loop from the begining of the track, any other values are the point to loop from in samples
+- This will only set the music track to the track ID, it will not play the music
+  - In order to play it, `PlayMusic` is needed
+
+### `PlayMusic(int trackID)`
+
+- Plays the music track loaded into the slot at `trackID`
+- `trackID` music information needs to be set with `SetMusicTrack` beforehand, see previous entry
+
+### `StopMusic()`
+
+- Stops the currently playing music
+
+### `PauseMusic()`
+
+- Pauses the currently playing music
+  - Can be resumed with `ResumeMusic` later
+
+### `ResumeMusic()`
+
+- Resumes the music formerly paused by `StopMusic`
+
+### `SwapMusicTrack(string filePath, int trackID, int loopPoint, int ratio)`
+
+- Works similar to `SetMusicTrack()` & `PlayMusic()` but starts at a position based on `ratio`
+  - `ratio` is using an `8000`-based value, so `8000` = 1.0 music speed, `4000` = 0.5, etc
+
+### `music.volume`
+
+- The volume of the currently playing music
+  - Can be manipulated in order to fade in/out music
+
+### `music.currentTrack`
+
+- ID of the currently playing music track
+  - Read only, but new music can be played via `PlayMusic`
+
+### `music.position`
+
+- The position of the currently playing music track
+  - Stored in sample number
+  - Read only
+
+### `engine.bgmVolume`
+
+- The master volume for all music
+  - Ranges from 0-100
+  - Combined with `music.volume` to get the final output volume
+- Changing this often is not recommended
+  - `music.volume` should be changed, instead
+
+Sound effects are stored in the `wav` format and have to be present in the `Data/SoundFX/` directory. In order to use them during gameplay, they need to be present in either the global sound effects list or the scene-specific sound effects list. Once added, a name can be entered for them in order to use `SFXName`. This isn't necessary, but it's highly recommended. Without a name, sound effects can only be played with numerical ID's.
+
+### `PlaySfx(int sfx, int loopCnt)`
+
+- Plays SFX `sfx` `loopCnt` times
+  - `sfx` is ID of SFX, SFX ID can be found by looking at the by looking at GameConfig + StageConfig
+  - Using `SfxName` is recomended
+
+### `SetSfxAttributes(int sfx, int loopCnt, int pan)`
+
+- Changes the properties of SFX `sfx`
+  - `sfx` is ID of SFX, see above for more info
+    - Using `SfxName` is recomended
+  - `loopCnt` is the amount of times for the sound to loop. Use `-1` in order to leave it unchanged
+  - `pan` is how much the sound should be panned. `-100` is to the left, while `100` is to the right. 0 can be used in order to balance it
+
+### `StopSfx(int sfx)`
+
+- Stops the sound effect `sfx`
+  - `sfx` is ID of SFX
+  - Using `SfxName` is recomended
+
+
+### `engine.sfxVolume`
+
+- The master volume for all SFX
+  - Changing this often is not recommended
+
+placeholder stuff pretend there's nothing below here
+
+## Drawing
+
+Sprites are stored in the `gif` format in the `Data/Sprites/` directory.
 
 | Function | Description
 |-|-
@@ -432,22 +526,19 @@ RetroScript v4 has 3 formats for extra variables that are available to use. Thes
 | `SetDrawListEntityRef(int value,`<br> `int layer, int objectPos)` | Sets the value in drawList `layer` at `objectPos` to the value of `value`
 | `GetDrawListEntityRef(var store,`<br> `int layer, int objectPos)` | Gets the value in drawList `layer` at `objectPos` and stores it in `store`
 | `ClearDrawList(int layer)` | Removes all entries in drawList `layer`
-| `music.volume` | Current master volume for music
-| `music.volume` | Current master volume for music
-| `music.volume` | Current master volume for music
-| `music.volume` | Current master volume for music
-| `music.volume` | Current master volume for music
 
-### Palettes
+## Palettes
+
+Palettes are stored within the `Data/Palettes/` directory.
 
 <!-- TODO: ClearScreen seems to be wrong -->
 
 | Function/Variable/Alias | Description
 |-|-
-| `true`<br>`false` | Treated as `1` and `0`, respectively. Recomended for use in `bool`-esque operations
+| `true`<br>`false` | Treated as `1` and `0`, respectively. Recommended for use in `bool`-esque operations
 | `music.volume` | Current master volume for music
-| `LoadPalette(string filePath, int palID,`<br>` int startPalIndex, int startIndex,`<br>` int endIndex)` | Loads a palette from `Data/Palettes/[filePath]` into `palID` starting from startPalIndex,<br> with a file offset of `startIndex` and reading all colour through to `endIndex`
-| `RotatePalette(int palID, int startIndex,`<br>` int endIndex, int right)` | Rotates all colours in `palID` starting from `startIndex` through to `endIndex` left one index<br> if `right` is 0, else rotates one right
+| `LoadPalette(string filePath, int palID,`<br>`int startPalIndex, int startIndex,`<br>`int endIndex)` | Loads a palette from `Data/Palettes/[filePath]` into `palID` starting from startPalIndex,<br> with a file offset of `startIndex` and reading all colour through to `endIndex`
+| `RotatePalette(int palID, int startIndex,`<br>`int endIndex, int right)` | Rotates all colours in `palID` starting from `startIndex` through to `endIndex` left one index<br> if `right` is 0, else rotates one right
 | `SetScreenFade(int r, int g, int b, in a)` | Sets a fade out effect based on `r`, `g`, `b` and `a`
 | `SetActivePalette(int palID, int`<br>`startLine, int endLine)` | Sets the active palette to `palID` for all lines from `startLine` through to `endLine`
 | `SetPaletteEntry(int palID, int index,`<br>`int colour)` | Sets the palette entry in `palID` at `index` to the value of `colour`
@@ -456,7 +547,9 @@ RetroScript v4 has 3 formats for extra variables that are available to use. Thes
 | `CopyPalette(int srcPal, int srcPalStart,`<br>`int dstPal, int dstPalStart, int count)` | Copies count colours from `srcPal`, starting at `srcPalStart`, to `dstPal`, starting at `dstPalStart`
 | `ClearScreen(int index)` | Clears all pixels on screen with the colour from `index` in the active palette
 
-### Object
+## Object
+
+RetroScript is an object-oriented programming langauge, and as such, code cannot be run from outside an object. `index`
 
 <!-- TODO: a lot get someone else to do this -->
 
@@ -470,14 +563,16 @@ RetroScript v4 has 3 formats for extra variables that are available to use. Thes
 | `music.volume` | Current master volume for music
 | `music.volume` | Current master volume for music
 
-### Stages
+## Stages
+
+Stages themselves are unable to have code attached to them, but 
 
 <!-- TODO: a lot get someone else to do this -->
 
 | Function | Description
 |-|-
 | `LoadStage()` | Loads a stage based on `stage.ListPos` & `stage.ActiveList`
-| `stage.listPos` | The stage index in the active stage list<br>Recomended to use `StageName[name]` instead of IDs
+| `stage.listPos` | The stage index in the active stage list<br>Recommended to use `StageName[name]` instead of IDs
 | `stage.activeList` | The active stage list to load stages from
 | `stage.listSize[index]` | The amount of stages that are in stage list `index`. Uses current stage list if no `index` given
 | `StageName[name]` | Use this to get the ID of a Stage based on its name<br>EX: `GREEN HILL ZONE 1` has an stgID of 0 in Sonic 1, so using `StageName[GREEN HILL ZONE 1]` would be the same as using `0`<br><br>Note that `StageName` only reads the list `stage.activeList` is set to, so setting `stage.activeList` to<br>`SPECIAL_STAGE` and doing `StageName[GREEN HILL ZONE 1]` would be invalid because<br>`GREEN HILL ZONE 1` isn't on the special stage list, only the regular stage list
@@ -488,24 +583,70 @@ RetroScript v4 has 3 formats for extra variables that are available to use. Thes
 | `stage.curXBoundary1`<br>`stage.curXBoundary2`<br>`stage.curYBoundary1`<br>`stage.curYBoundary2` | The stage’s main camera boundaries, the camera will not go beyond these
 | `stage.newXBoundary1`<br>`stage.newXBoundary2`<br>`stage.newYBoundary1`<br>`stage.newYBoundary2` | The stage’s other camera boundaries, the camera will not go beyond these,<br>however these are used when setting new camera boundaries
 | `stage.deformationData0[index]`<br>`stage.deformationData1[index]`<br>`stage.deformationData2[index]`<br>`stage.deformationData3[index]` | The layer deformation data arrays<br>0 & 1 are used for the FG Layer (0 being for above water, 1 being for below water),<br>while 2 & 3 are used for BG Layers (2 being for above water, 3 being for below water)
-| `SetLayerDeformation(int deformID, int`<br>`deformA, int deformB, int type,`<br>`int offset, int count)` | Current master volume for music
+| `SetLayerDeformation(int deformID,`<br>`int deformA, int deformB, int type,`<br>`int offset, int count)` | Current master volume for music
 | `stage.activeLayer[index]` | Drawable layer IDs, with index 0 being the lowest and index 3 being the highest<br>Any layers that are not set with this array or are set to 9 will not be drawn
+| `stage.midpoint` | Any active layers above this value will draw only tiles on the high Visual Plane,<br>otherwise they will only draw tiles on the low Visual Plane
+| `stage.state` | The stage’s current state
+| `STAGE_RUNNING`<br>`STAGE_PAUSED`<br>`STAGE_FROZEN`<br>`STAGE_2P` | Stage state IDs
+| `stage.playerListPos` | The current player ID, based on the gameconfig’s player list
+| `stage.debugMode ` | Determines if debug mode is active or not
+| `stage.entityPos` | The current slotID of the object being run, same as `object.entityPos`
+| `GetTileLayerEntry(var store,`<br>`int layer, int chunkX, int chunkY)` | Gets the `chunkID` of the chunk at `chunkX`, `chunkY` on tileLayer `layer` and stores it in `store`
+| `SetTileLayerEntry(int value,`<br>`int layer, int chunkX, int chunkY)` | Sets the `chunkID` of the chunk at `chunkX`, `chunkY` on tileLayer `layer` and sets the index to `value`
 | `music.volume` | Current master volume for music
 | `music.volume` | Current master volume for music
 | `music.volume` | Current master volume for music
 | `music.volume` | Current master volume for music
 
+## Menus
 
-### Misc
+Menus are primarily used to display large amounts of text. The font is locked to an 8x8 size, with there being no way to change it. Custom fonts are loaded via `LoadSpriteSheet()`. Text positions are the same as the default system font found in `Data/Game/SystemText.gif`.
+
+Although unconventional, menus can also be used to load raw data which can then be read from via `GetTextInfo()`.
+
+| Function | Description
+|-|-
+| `MENU_1`<br>`MENU_2` | Menu IDs for menu parameters
+| `menu1.Selection`<br>`menu2.Selection` | Current row selection for `MENU_1` and `MENU_2`, respectively
+| `LoadTextFile(int menu, string filePath)` | Loads the file `filePath` and adds it to `menu`. File path is from executable directory, or `Data/..`
+| `SetupMenu(int menu, int rowCount,`<br>`int selectionCount, int alignment)` | Sets up `menu` with `rowCount` rows, `selectionCount` active selections<br>and aligning to `alignment`, with `0` being left alignment, `1` being right alignment, and `2` being center alignment
+| `AddMenuEntry(int menu, string text, int highlightEntry)` | Adds a menu entry to `menu` with the contents of `text` and highlighting it if `highlightEntry` is true
+| `EditMenuEntry(int menu, string text, int rowID, int highlightEntry)` | Edits the menu entry in `menu` at row `rowID` to change its contents to `text` and highlighting it if `highlightEntry` is true
+| `GetTextInfo(var store, int menu, int type, int index,`<br>`int offset)` | Gets the data of `type` from `menu` at row `index` and stores it in `store`<br>`offset` is only used if `type` is `TEXTINFO_TEXTDATA`
+| `TEXTINFO_TEXTDATA`<br>`TEXTINFO_TEXTSIZE`<br>`TEXTINFO_ROWCOUNT` | Types of data that can be fetched via `GetTextInfo()`
+| `DrawMenu(int menu, int XPos, int YPos)` | Draws `menu` to `XPos` & `YPos` using screen-space, or relative to the screen
+| `GetVersionNumber(int menu, int highlight)` | Adds the game's version number as text to `menu`, highlighted if `highlight` is true
+
+## Engine
+
+| Function/Variable/Alias | Description
+|-|-
+| `engine.state` | The current engine game loop state, can be set to `2` or `RESET_GAME` to restart the game
+| `engine.language` | The language the engine is actively using
+| `engine.onlineActive` | Whether or not online functionality is enabled for the engine
+| `engine.trialMode` | Whether or not the game is built as a “trial version”<br>Normally false
+| `engine.deviceType` | The current device type the game is currently running on
+| `RETRO_STANDARD`<br>`RETRO_MOBILE` | Values for `engine.deviceType`
+| `music.volume` | Current master volume for music
+
+## Misc
 
 Things that don't really fit into any other category but are still nonetheless very important.
 
 | Function | Description
 |-|-
-| `temp0`<br>`temp1`<br>`temp2`<br>`...`<br>`temp7` | Temporary values used to store things operations
+| `temp0`<br>`temp1`<br>`temp2`<br>`...`<br>`temp6`<br>`temp7` | Temporary values used to store things operations
 | `arrayPos0`<br>`arrayPos1`<br>`...`<br>`arrayPos5`<br>`arrayPos6`<br>`arrayPos7` | Variables used for storing indexes to be used with arrays
 | `checkResult` | A value that some functions set as the resulting value<br>Can be used with all sorts of arithmetic
 | `TypeName[name]` | Use this to get the ID of an Object based on its name<br>EX: `Player Object` has an ID of 1 in Sonic 1, so using `TypeName[Player Object]` would be the same as using `1`
 | `PlayerName[name]` | Use this to get the ID of a Player based on its name<br>EX: `SONIC` has an ID of 0 in Sonic 1, so using `PlayerName[SONIC]` would be the same as using `0`
-| `AchievementName[name]` | Use this to get the ID of an Achievement based on it’s name<br>EX: `Ring King` has an ID of 4 in Sonic 1, so using AchievementName[Ring King] would be the same as using 4
+| `AchievementName[name]` | Use this to get the ID of an Achievement based on its name<br>EX: `Ring King` has an ID of 4 in Sonic 1, so using AchievementName[Ring King] would be the same as using 4
+| `Print(message, bool isInt, bool addNewLine)` | Prints a message to the console & the log. If `isInt` is set then `message`will be treated as an int,<br>otherwise it will be treated as a string. If ` addNewLine` is set a `\n` character<br>will be added to the end of the message when printed.
+| `ReadSaveRAM()` | Reads the contents of the save file and stores it into `SaveRAM`
+| `WriteSaveRAM()` | Writes the contents of `SaveRAM` to the save file
+| `saveRAM[index]` | An array of data capable set with `ReadSaveRAM()` and saved with `WriteSaveRAM()`
+| `music.volume` | Current master volume for music
+| `music.volume` | Current master volume for music
+| `music.volume` | Current master volume for music
+| `music.volume` | Current master volume for music
 
