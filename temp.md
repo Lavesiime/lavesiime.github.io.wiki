@@ -80,9 +80,12 @@ i += 2 //i is 17
 
 </td>
 </tr>
-
-<!-- Empty row -->
-
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 <tr>
 <td>
 
@@ -368,35 +371,35 @@ end function
 
 <!-- TODO: could probably look better -->
 
-RetroScript v4 has 1 preprocessor directive that is available to use. this preprocessor directives are as follows:
+RetroScript v4 has 1 preprocessor directive that is available to use. The preprocessor directive format for it is as follows:
 - `#platform: [type]` [...] `#endplatform`
 This will skip over any lines of code inbetween the two statements if the type does does match what the code is being compiled for.
 
-The types for it are...
+The types for it are the following
 
-### `STANDARD` | `MOBILE`
+### STANDARD | MOBILE
 
 The only type that truly is for platforms, this is used to differentiate between different platforms the game may be running on. This can be used for things such as handling input, where it's necesary to decide whether to take touchscreen or gamepad input.
 
 It's recommended to use `engine.deviceType` with `RETRO_STANDARD`/`RETRO_MOBILE` instead, as that runs via normal code and will run across different systems correctly, even after compilation.
 
-### `SW_RENDERING` | `HW_RENDERING`
+### SW_RENDERING | HW_RENDERING
 
 For software rendering and hardware rendering, respectively. It is normally not needed to change things based on current renderer, as even mobile phones are now powerful enough to run software rendering. However, these platform flags are still here, just in case.
 
-### `USE_F_FEEDBACK` | `NO_F_FEEDBACK`
+### USE_F_FEEDBACK | NO_F_FEEDBACK
 
 For whether haptic feedback is enabled or not. Although these exist, there isn't much use to these, either, as there are no haptic feedback functions actually available.
 
-### `USE_NETWORKING`
+### USE_NETWORKING
 
 Used to determine if RSDK networking is enabled or not. Normally used for multiplayer, although it can also be used for other things.
 
-### `USE_DECOMP`
+### USE_DECOMP
 
 A platform flag for code meant to be used specifically for the Retro Engine V4 decompilation. Currently, this is the only public place with the RetroScript V4 compiler, but this platform flag is here in case another compiler comes in the future.
 
-### `USE_MOD_LOADER`
+### USE_MOD_LOADER
 
 A platform flag also meant for the Retro Engine V4 decompilation, this one is used set to true if the mod loader is enabled. The mod loader being enabled itself isn't too major of a thing, but it also brings several features of its own which are discussed later in this document.
 
@@ -406,16 +409,62 @@ A platform flag also meant for the Retro Engine V4 decompilation, this one is us
 
 RetroScript v4 has 3 formats for extra variables that are available to use. These use the keywords `public` and `private`. `public` means this variable can be accessed by any script compiled after the current one, while `private` means the variable can only be accessed by the script it was created in. the formats for the variables are as follows:
 - `[public]/[private] alias [val] : [name]` - Creates a new alias that gets replaced by `val` on compile time
-  - Example: `private alias 1 : myAlias` would make the compiler treat all instances of `myAlias` as simply being the number `1` instead.
-- `[public]/[private] value [name] = [val]` - Creates a new static variable with the value of `val`. Static variables are not tied to an object and thus should not be used when a value is needed for every instance of an object. Instead, they are regular values that can be accessed the same as any other built-in one.
-  - Example: `public value myValue = 0` would create the value `myValue` with a default value of `0` and allow any other objects compiled after this one to access the value.
-- `[public]/[private] table [name] [values]` [...] `end table` - Creates a new table and fills the table with any values it reads until it hits the `end table` keyword. Values should be separated by either a `,` character or a newline. Having both after an entry will cause an empty entry in between.
+  - Example: `private alias 1 : myAlias` would make the compiler treat all instances of `myAlias` as simply being the number `1` instead
+- `[public]/[private] value [name] = [val];` - Creates a new static variable with the value of `val`. Static variables are not tied to an object and thus should not be used when a value is needed for every instance of an object. Instead, they are regular values that can be accessed the same as any other built-in one
+  - Example: `public value myValue = 0;` would create the value `myValue` with a default value of `0` and allow any other objects compiled after this one to access the value
+- `[public]/[private] table [name] [values]` [...] `end table` - Creates a new table and fills it up with values from `values`
+  - For more information, see below
+
+### Tables
+
+One of RetroScript V4's additions from its V3 counterpart is the addition of tables. The format of a table is described above, with `[values]` holding all the values the table should have, with the end being signified by an `end table` keyword. Values should be separated by either a `,` character or a newline. Having both after an entry will cause an empty entry in between.
+
+To interact with tables, the `[G/S]etTableValue` functions exist. Their arguments are as follows
+
+### GetTableValue(var store, int index, arr array)
+- Gets a value from table `array` at position `index` and stores the result in `store`
+  - Used for reading from tables
+
+### SetTableValue(int value, int index, arr array)
+- Sets the value in table `array` at position `index` to `value`
+  - Used for writing to tables
+
+Just like any other language, tables can be used for a variety of purposes. One example can be seen below, where a table is being used to hold frame durations used in the animation of an object.
+
+
+<table>
+<tr>
+<td> RetroScript (with custom variables) </td>
+</tr>
+<tr>
+<td>
+
+<!-- Example adapted from SHC 2021 splash screen -->
+
+```cpp
+private table Object_dummyTable
+	64, 1, 1, 1, 1, 1, 2, 1, 2, 1, 234
+end table
+
+event ObjectMain
+  GetTableValue(temp0, object.frame, Object_dummyTable)
+  object.timer++
+  if object.timer == temp0
+    object.timer = 0
+    object.frame++
+  end if
+end event
+```
+
+</td>
+</tr>
+</table>
 
 ## Audio
 
 Music is in the stored in `ogg` format, with a sample rate of `44100`. In order to use a custom music track during gameplay, all that is needed is for the file to be present in the `Data/Music/` directory. Only one music track can play at a time, but operations such as fading out, stopping, or swapping can be preformed during playback.
 
-### `SetMusicTrack(string filePath, int trackID, int loopPoint)`
+### SetMusicTrack(string filePath, int trackID, int loopPoint)
 
 - Takes the music track located at `filePath` and assigns it to ID `trackID` with a loop point of `loopPoint`
 - `loopPoint` is track loop point
@@ -423,46 +472,46 @@ Music is in the stored in `ogg` format, with a sample rate of `44100`. In order 
 - This will only set the music track to the track ID, it will not play the music
   - In order to play it, `PlayMusic` is needed
 
-### `PlayMusic(int trackID)`
+### PlayMusic(int trackID)
 
 - Plays the music track loaded into the slot at `trackID`
 - `trackID` music information needs to be set with `SetMusicTrack` beforehand, see previous entry
 
-### `StopMusic()`
+### StopMusic()
 
 - Stops the currently playing music
 
-### `PauseMusic()`
+### PauseMusic()
 
 - Pauses the currently playing music
   - Can be resumed with `ResumeMusic` later
 
-### `ResumeMusic()`
+### ResumeMusic()
 
 - Resumes the music formerly paused by `StopMusic`
 
-### `SwapMusicTrack(string filePath, int trackID, int loopPoint, int ratio)`
+### SwapMusicTrack(string filePath, int trackID, int loopPoint, int ratio)
 
 - Works similar to `SetMusicTrack()` & `PlayMusic()` but starts at a position based on `ratio`
   - `ratio` is using an `8000`-based value, so `8000` = 1.0 music speed, `4000` = 0.5, etc
 
-### `music.volume`
+### music.volume
 
 - The volume of the currently playing music
   - Can be manipulated in order to fade in/out music
 
-### `music.currentTrack`
+### music.currentTrack
 
 - ID of the currently playing music track
   - Read only, but new music can be played via `PlayMusic`
 
-### `music.position`
+### music.position
 
 - The position of the currently playing music track
   - Stored in sample number
   - Read only
 
-### `engine.bgmVolume`
+### engine.bgmVolume
 
 - The master volume for all music
   - Ranges from 0-100
@@ -472,13 +521,13 @@ Music is in the stored in `ogg` format, with a sample rate of `44100`. In order 
 
 Sound effects are stored in the `wav` format and have to be present in the `Data/SoundFX/` directory. In order to use them during gameplay, they need to be present in either the global sound effects list or the scene-specific sound effects list. Once added, a name can be entered for them in order to use `SFXName`. This isn't necessary, but it's highly recommended. Without a name, sound effects can only be played with numerical ID's.
 
-### `PlaySfx(int sfx, int loopCnt)`
+### PlaySfx(int sfx, int loopCnt)
 
 - Plays SFX `sfx` `loopCnt` times
   - `sfx` is ID of SFX, SFX ID can be found by looking at the by looking at GameConfig + StageConfig
   - Using `SfxName` is recomended
 
-### `SetSfxAttributes(int sfx, int loopCnt, int pan)`
+### SetSfxAttributes(int sfx, int loopCnt, int pan)
 
 - Changes the properties of SFX `sfx`
   - `sfx` is ID of SFX, see above for more info
@@ -486,14 +535,14 @@ Sound effects are stored in the `wav` format and have to be present in the `Data
   - `loopCnt` is the amount of times for the sound to loop. Use `-1` in order to leave it unchanged
   - `pan` is how much the sound should be panned. `-100` is to the left, while `100` is to the right. 0 can be used in order to balance it
 
-### `StopSfx(int sfx)`
+### StopSfx(int sfx)
 
 - Stops the sound effect `sfx`
   - `sfx` is ID of SFX
   - Using `SfxName` is recomended
 
 
-### `engine.sfxVolume`
+### engine.sfxVolume
 
 - The master volume for all SFX
   - Changing this often is not recommended
