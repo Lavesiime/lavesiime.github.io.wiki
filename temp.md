@@ -419,7 +419,7 @@ RetroScript v4 has 3 formats for extra variables that are available to use. Thes
 
 One of RetroScript V4's additions from its V3 counterpart is the addition of tables. The format of a table is described above, with `[values]` holding all the values the table should have, with the end being signified by an `end table` keyword. Values should be separated by either a `,` character or a newline. Having both after an entry will cause an empty entry in between.
 
-To interact with tables, the `[G/S]etTableValue` functions exist. Their arguments are as follows
+To interact with tables, the `[G/S]etTableValue` functions exist. Their arguments are as follows:
 
 ### GetTableValue(var store, int index, arr array)
 - Gets a value from table `array` at position `index` and stores the result in `store`
@@ -551,50 +551,190 @@ placeholder stuff pretend there's nothing below here
 
 ## Drawing
 
-Sprites are stored in the `gif` format in the `Data/Sprites/` directory.
 
-| Function | Description
-|-|-
-| `LoadSpriteSheet(string path)` | Loads a spritesheet from `Data/Sprites/[path]` and sets `object.spriteSheet` to this sheet’s ID
-| `RemoveSpriteSheet(string path)` | Removes the sheet `path` from memory, provided it exists
-| `SpriteFrame(int pivotX, int pivotY,`<br>`int width, int height, int sprX, int sprY)` | Creates a spriteframe with the specified values<br>`pivotX` and `pivotY` are where the center of the sprite is<br>`width` and `height` are how wide and tall the sprite is<br>`sprX` and `sprY` are where the sprite is on the sprite sheet
-| `EditFrame(int frame, int pivotX,` <br>`int pivot, int width, int height,`<br>`int sprX, int sprY)` | Changes spriteframe `frame` to use the new values
-| `DrawSprite(int frame)` | Draws sprite `frame` at the object’s X and Y position
-| `DrawSpriteXY(int frame, int XPos,`<br> `int YPos)` | Draws sprite `frame` to the specified X and Y position using world-space<br>(`0, 0` is top left, `0, 0x10000` is 1px to the right)
-| `DrawSpriteScreenXY(int frame, int XPos,`<br>`int YPos)` | Draws sprite frame to the specified X and Y position using screen-space<br>(`0, 0` is top left, `0, 1` is 1 px to the right, etc)
-| `DrawSpriteFX(int frame, int fx,`<br>`int XPos, int YPos)` | Draws sprite `frame` at the object’s X and Y position using the specified FX mode<br>See below for a list of the various FX effects
-| `DrawSpriteScreenFX(int frame, int fx,`<br>`int XPos, int YPos)` | Draws sprite frame to the specified X and Y position using world-space and the specified FX mode
-| `FX_SCALE`<br>`FX_ROTATE`<br>`FX_ROTOZOOM`<br>`FX_FLIP`<br>`FX_INK` | IDs to be used for `DrawSprite(Screen)FX`<br>`FX_SCALE` allows for sprite scaling<br>`FX_ROTATE` allows for sprite rotation<br>`FX_ROTOZOOM` allows for sprite scaling & rotation at the same time<br>`FX_FLIP` allows for sprite flipping<br>`FX_INK` allows for different effects at once, see the INK_ section for more details
-| `DrawTintRect(int XPos, int YPos,`<br>`int width, int height)` | Draws a tint rectangle with a size of `width` and `height` at `XPos` and `YPos` relative to screen-space
-| `DrawNumbers(int startingFrame, int XPos,`<br> `int YPos, int value, int digitCnt,`<br>`int spacing, int showAllDigits)` | Draws values using startingFrame as the starting point at `XPos` & `YPos` (screen-space),<br>with spacing pixels between each frame. <br> Will only draw valid digits (or digitCnt digits if number is exceeded) if showAllDigits is 0, <br>otherwisedigitCnt digits will be drawn, with extras being 0
-| `DrawActName(int startingFrame, int XPos,` <br>` int YPos, int align, int unknown,`<br> `int unknown2, int spacing)` | Draws the loaded stage’s act name using 26 frames starting from startingFrame <br> (only uppercase english letters are supported), at `XPos` & `YPos` (screen-space),<br>using alignment to determine where the text center is (0 = left, 1 = middle, 2 = right), <br>with spacing pixels between each letter
-| `DrawRect(int XPos, int YPos, int width,`<br> `int height, int R, int G, int B, int A)` | Draws a rect with a size of `width` and `height` at `XPos` & `YPos` (screen-space), <br> with a colour of `R`, `G`, `B` and with an alpha of `A`
-| `LoadAnimation(string filePath)` | Loads the animation at `Data/Animations/[filePath]` for the object to use
-| `DrawObjectAnimation()` | Draws the object at its `XPos` and `YPos` based on the<br>loaded animation and `object.frame`/`object.animation`
-| `AddDrawListEntityRef(int layer,`<br>`int objectPos)` | Adds `objectPos` to the drawList `layer`
-| `SetDrawListEntityRef(int value,`<br> `int layer, int objectPos)` | Sets the value in drawList `layer` at `objectPos` to the value of `value`
-| `GetDrawListEntityRef(var store,`<br> `int layer, int objectPos)` | Gets the value in drawList `layer` at `objectPos` and stores it in `store`
-| `ClearDrawList(int layer)` | Removes all entries in drawList `layer`
+If the same sheet is loaded twice, it doesn't load again and returns the I'd of the existing sheet
+Sheets are cleared upon scene load
+
+Sprites are stored in the `gif` format in the `Data/Sprites/` directory. The sheet's dimensions must be a power of two, but it is not required to be a square. For example, sprite sheets with dimensions of `256x512` and `64x64` could work, but one that has a size of `300x300` wouldn't. Sheets can be loaded via `LoadSpriteSheet`, at which point they get assigned a sprite sheet ID. Up to 24 different sheets can be loaded at once, although one can be removed from memory at any time with `RemoveSpriteSheet`. Additionally, loaded sheets are cleared upon a scene reset, so it is not nesecary to manually remove sheets from memory.
+
+### LoadSpriteSheet(string path)
+
+- Loads the sprite sheet from `path` and assigns it to the current object
+  - `path` is based off `Data/Sprites/` directory, not RSDK root
+
+### RemoveSpriteSheet(string path)
+
+- Removes the sprite sheet at `patch` from memory
+  - `path` is based off `Data/Sprites/` directory, not RSDK root
+  - This doesn't delete any files; the actual file will remain untouched
+
+### SpriteFrame(int pivotX, int pivotY, int width, int height, int sprX, int sprY)
+
+- Creates a spriteframe with the specified values
+  - `pivotX` and `pivotY` are where the center of the sprite is
+  - `width` and `height` are how wide and tall the sprite is
+  - `sprX` and `sprY` are the location of the sprite on the loaded sprite sheet
+
+### EditFrame(int frame, int pivotX, int pivot, int width, int height, int sprX, int sprY)
+
+- Edits spriteframe `frame` of the current object to use the new values specified
+  - Values follow same format as `SpriteFrame`
+
+### DrawSprite(int frame)
+
+- Draws sprite `frame` at the object's current X and Y position
+
+### DrawSpriteXY(int frame, int XPos, int YPos)
+
+- Draws sprite `frame` at `XPos` and `YPos`
+  - Uses world-space position instead of screen space (`0, 0` is top left, `0x10000, 0` is 1 px to the right)
+
+### DrawSpriteScreenXY(int frame, int XPos, int YPos)
+
+- Draws sprite `frame` at `XPos` and `YPos`
+  - Uses screen-space position (`0, 0` is top left, `1, 0` is 1 px to the right)
+
+### DrawSpriteFX(int frame, int fx, int XPos, int YPos)
+
+- Draws sprite `frame` at `XPos` and `YPos` with `fx` effects
+  - Uses world-space positioning (`0, 0` is top left, `0x10000, 0` is 1 px to the right)
+
+### DrawSpriteScreenFX(int frame, int fx, int XPos, int YPos)
+
+- Draws sprite `frame` at `XPos` and `YPos` with `fx` effects
+  - Uses screen-space positioning (`0, 0` is top left, `1, 0` is 1 px to the right)
+
+### FX_FLIP | FX_SCALE | FX_ROTATE | FX_ROTOZOOM | FX_INK
+
+- Effect ID's to be used for `DrawSpriteFX` and `DrawSpriteScreenFX`.
+  - FX_FLIP allows for sprite flipping
+  - FX_SCALE allows for sprite scaling
+  - FX_ROTATE allows for sprite rotation
+  - FX_ROTOZOOM allows for sprite scaling and rotation at the same time
+  - FX_INK allows for different ink effects (see INK_ section for more details)
+
+### DrawRect(int XPos, int YPos, int width, int height, int R, int G, int B, int A)
+
+- Draws a rectangle with the specified values
+  - `Xpos` and `YPos` are the position to draw it in screen-space (`0, 0` is top left, `1, 0` is 1 px to the right)
+  - `width` and `height` are the dimensions for the rectangle
+  - `R`, `G`, and `B` determine what color the rectanlge should be following the `RGB` format
+  - `A` is the alpha, or transparency, to draw it at
+
+### DrawTintRect(int XPos, int YPos, int width, int height)
+
+- Draws a tint rectangle with the dimensions of `width` and `height` at `XPos` and `YPos`, relative to screen-space
+
+### DrawNumbers(int startingFrame, int XPos, int YPos, int value, int digitCnt, int spacing, int showAllDigits)
+
+- Draws the provided numbers to the screen
+  - `startingFrame` is the first frame the numbers start from
+    - Starts at `0`, then assumes following numbers will be `1`-`9`
+  - `XPos` and `YPos` are the position to starting drawing from in screen-space (`0, 0` is top left, `1, 0` is 1 px to the right)
+  - `value` is the value to draw to the screen
+  - `digitCnt` is the 
+  - `spacing` is how many pixels should be between each number
+  - If `showAllDigits` is 0, then only valid digits will be drawn
+    - Otherwise, `digitCnt` digits will be drawn, with extras being `0`
+
+### DrawActName(int startingFrame, int XPos,` <br>` int YPos, int align, int unknown,`<br> `int unknown2, int spacing)
+
+- Draws the loaded stage’s act name 
+  - Uses 26 frames, starting from `startingFrame`
+  - `XPos` and `YPos` are position to draw it at in screen-space (`0, 0` is top left, `1, 0` is 1 px to the right)
+  - Only uppercase english letters are supported
+  - `alignment` is used to determine where the text center is (`0` = left, `1` = middle, `2` = right)
+  - `spacing` pixels are placed between each letter
+
+### AddDrawListEntityRef(int layer, int objectPos)
+
+- Adds `objectPos` to the drawList `layer`
+
+### SetDrawListEntityRef(int value, int layer, int objectPos)
+
+- Sets the value in drawList `layer` at `objectPos` to the value of `value`
+
+### GetDrawListEntityRef(var store, int layer, int objectPos)
+
+- Gets the value in drawList `layer` at `objectPos` and stores it in `store`
+
+### ClearDrawList(int layer)
+
+- Removes all entries in drawList `layer
+
+
+## Animations
+
+Although there aren't many animation-related commands available for use, animations as a whole are still an important part of RSDK. It allows objects to be animated independantly of their object scripts, although said object's animations can still be manually controlled via scripts if needed. When using animations, sprite sheets and sprite frames don't need to be done via script, as they are all handled via the animation file instead.
+
+### LoadAnimation(string filePath)
+
+- Loads the animation file at `Data/Animations/[filePath]` for the current object to use
+
+### GetAnimationByName(var store, string animationName)
+
+- Cycles through all animations in the currently loaded animation file to find what animation ID correspongs to with `animationName` and sets the result to `store`
+  - `store` will be set to 0 if animation can't be found
+
+### ProcessAnimation()
+
+- Updates the current object's animation based on the object's various values such as:
+  - `object.animation`
+  - `object.animationSpeed`
+  - `object.animationTimer`
+  - `object.frame`
+
+### DrawObjectAnimation()
+
+- Draws the object at its `XPos` and `YPos` based on the currently loaded animation file and `object.animation`/`object.frame`
 
 ## Palettes
 
-Palettes are stored within the `Data/Palettes/` directory.
+Palettes are stored within the `Data/Palettes/` directory. Palettes should be in the `act` file format, which stands for for **A**dobe **C**olor **T**able. The format itself is very simple; it is just a series of RGB colors stored as `RR GG BB` in bytes with no header or otherwise padding information. RSDK can only hold 255 colors in a single palette, although there can be up to 8 separate palettes at once, combining up to a total of 2040 available colors at once. The first color in each palette is reserved for transparency.
 
-<!-- TODO: ClearScreen seems to be wrong -->
+### LoadPalette(string filePath, int palID, int startPalIndex, int startIndex, int endIndex)
 
-| Function/Variable/Alias | Description
-|-|-
-| `true`<br>`false` | Treated as `1` and `0`, respectively. Recommended for use in `bool`-esque operations
-| `music.volume` | Current master volume for music
-| `LoadPalette(string filePath, int palID,`<br>`int startPalIndex, int startIndex,`<br>`int endIndex)` | Loads a palette from `Data/Palettes/[filePath]` into `palID` starting from startPalIndex,<br> with a file offset of `startIndex` and reading all colour through to `endIndex`
-| `RotatePalette(int palID, int startIndex,`<br>`int endIndex, int right)` | Rotates all colours in `palID` starting from `startIndex` through to `endIndex` left one index<br> if `right` is 0, else rotates one right
-| `SetScreenFade(int r, int g, int b, in a)` | Sets a fade out effect based on `r`, `g`, `b` and `a`
-| `SetActivePalette(int palID, int`<br>`startLine, int endLine)` | Sets the active palette to `palID` for all lines from `startLine` through to `endLine`
-| `SetPaletteEntry(int palID, int index,`<br>`int colour)` | Sets the palette entry in `palID` at `index` to the value of `colour`
-| `GetPaletteEntry(int palID, int index,`<br>`int store)`  | Gets the palette entry from `palID` at `index` and stores it in `store`
-| `SetPaletteFade(int dstPal, int srcPalA,`<br>`int srcPalB, int blendAmount,`<br>`int startIndex, int endIndex)` | Blends `srcPalA` with `srcPalB` by `blendAmount` amount, starting at palette index<br>`startIndex` and continuing through to `endIndex` and stores the resulting colours in `dstPal`
-| `CopyPalette(int srcPal, int srcPalStart,`<br>`int dstPal, int dstPalStart, int count)` | Copies count colours from `srcPal`, starting at `srcPalStart`, to `dstPal`, starting at `dstPalStart`
-| `ClearScreen(int index)` | Clears all pixels on screen with the colour from `index` in the active palette
+- Loads the palette from `Data/Palettes/[filePath]` into `palID`
+  - `startPalIndex` is used to signify where to start from in the game's current palette
+  - `startIndex` is used to signify where to start from in the externally loaded palette
+  - `endIndex` is used to signify where to stop reading from the externally loaded palette
+
+### RotatePalette(int palID, int startIndex, int endIndex, int right)
+
+- Rotates all colours `palID` starting from `startIndex` through to `endIndex`
+  - Rotates one to the left if `right` is 0, otherwise rotates one right
+
+### SetScreenFade(int r, int g, int b, in a)
+
+- Sets a global fade-out effect based on `r`, `g`, `b` and `a`
+
+### SetActivePalette(int palID, int startLine, int endLine)
+
+- Sets the active palette to `palID` for all lines from `startLine` though `endLine`
+  - `startLine` and `endLine` are based on screen-space position
+
+### SetPaletteEntry(int palID, int index, int colour)
+
+<!-- TODO: help do i use color or colour i never accounted for australian people in my plan-->
+
+- Sets the palette entry at `index` in `palID` to the value of `colour`
+  - `colour` is packed RGB value, of `0xRRGGBB`
+
+### GetPaletteEntry(int palID, int index, var store)
+
+- Gets the palette entry at `index` from `palID` and sets it to store
+
+### SetPaletteFade(int dstPal, int srcPalA, int srcPalB, int blendAmount, int startIndex, int endIndex)
+
+- Blends `srcPalA` with `srcPalB` by `blendAmount`, starting from `startIndex` and continuing though to `endIndex`, storing the resulting colors in `dstPal`
+
+### CopyPalette(int srcPal, int srcPalStart, int dstPal, int dstPalStart, int count)
+
+- Copies `count` colors from `srcPal` at `srcPalStart` index to `dstPal` at `dstPalStart`
+
+### ClearScreen(int index)
+
+- Clears all pixels on screen with the colour from `index` in the active palette
 
 ## Object
 
@@ -651,32 +791,83 @@ Stages themselves are unable to have code attached to them, but
 
 Menus are primarily used to display large amounts of text. The font is locked to an 8x8 size, with there being no way to change it. Custom fonts are loaded via `LoadSpriteSheet()`. Text positions are the same as the default system font found in `Data/Game/SystemText.gif`.
 
-Although unconventional, menus can also be used to load raw data which can then be read from via `GetTextInfo()`.
+Although unconventional, menus can also be used to load raw data which can then be read from via `GetTextInfo()`. If doing this, then note that attempting to draw the menu may result in garbage text being drawn to the screen
 
-| Function | Description
-|-|-
-| `MENU_1`<br>`MENU_2` | Menu IDs for menu parameters
-| `menu1.Selection`<br>`menu2.Selection` | Current row selection for `MENU_1` and `MENU_2`, respectively
-| `LoadTextFile(int menu, string filePath)` | Loads the file `filePath` and adds it to `menu`. File path is from executable directory, or `Data/..`
-| `SetupMenu(int menu, int rowCount,`<br>`int selectionCount, int alignment)` | Sets up `menu` with `rowCount` rows, `selectionCount` active selections<br>and aligning to `alignment`, with `0` being left alignment, `1` being right alignment, and `2` being center alignment
-| `AddMenuEntry(int menu, string text, int highlightEntry)` | Adds a menu entry to `menu` with the contents of `text` and highlighting it if `highlightEntry` is true
-| `EditMenuEntry(int menu, string text, int rowID, int highlightEntry)` | Edits the menu entry in `menu` at row `rowID` to change its contents to `text` and highlighting it if `highlightEntry` is true
-| `GetTextInfo(var store, int menu, int type, int index,`<br>`int offset)` | Gets the data of `type` from `menu` at row `index` and stores it in `store`<br>`offset` is only used if `type` is `TEXTINFO_TEXTDATA`
-| `TEXTINFO_TEXTDATA`<br>`TEXTINFO_TEXTSIZE`<br>`TEXTINFO_ROWCOUNT` | Types of data that can be fetched via `GetTextInfo()`
-| `DrawMenu(int menu, int XPos, int YPos)` | Draws `menu` to `XPos` & `YPos` using screen-space, or relative to the screen
-| `GetVersionNumber(int menu, int highlight)` | Adds the game's version number as text to `menu`, highlighted if `highlight` is true
+### MENU_1 | MENU_2
+
+- Menu IDs used for menu parameters
+
+### menu1.Selection | menu2.Selection
+
+- The current row selection for `MENU_1` and `MENU_2`, respectively
+
+### LoadTextFile(int menu, string filePath)
+
+- Loads the file from `filePath` and appends it to `menu`
+  - `filePath` is from executable directory, or `Data/..`
+
+### SetupMenu(int menu, int rowCount, int selectionCount, int alignment)
+
+- Sets up `menu` with `rowCount` rows, `selectionCount` active selections, and aligning it to `alignment`
+  - `alignment` values are:
+    - `0` - left alignment
+    - `1` - right alignment
+    - `2` - center alignment
+
+### AddMenuEntry(int menu, string text, int highlightEntry)
+
+- Adds a menu entry to `menu` with the contents of `text` and highlighting it if `highlightEntry` is set to true
+
+### EditMenuEntry(int menu, string text, int rowID, int highlightEntry)
+
+- Edits the entry at `rowID` in `menu` to have the contents of `text`, highlighting it if `highlightEntry` is set to true
+
+### GetTextInfo(var store, int menu, int type, int index, int offset)
+
+- Gets text info of `type` from `menu` at row `index` and stores it in `store`
+  - `offset` is only used if `type` is `TEXTINFO_TEXTDATA`, where `offset` is which character to read from
+
+### TEXTINFO_TEXTDATA | TEXTINFO_TEXTSIZE | TEXTINFO_ROWCOUNT
+
+- The types of data that can be fetched via `GetTextInfo`
+
+### DrawMenu(int menu, int XPos, int YPos)
+
+- Draws menu `menu` at `Xpos` and `YPos` using screen-space position (`0, 0` is top left, `1, 0` is 1 px to the right)
+
+### GetVersionNumber(int menu, int highlight)
+
+- A rather specialised function that adds the game's verion number as text to `menu`, highlighted if `highlight` is set to true
 
 ## Engine
 
-| Function/Variable/Alias | Description
-|-|-
-| `engine.state` | The current engine game loop state, can be set to `2` or `RESET_GAME` to restart the game
-| `engine.language` | The language the engine is actively using
-| `engine.onlineActive` | Whether or not online functionality is enabled for the engine
-| `engine.trialMode` | Whether or not the game is built as a “trial version”<br>Normally false
-| `engine.deviceType` | The current device type the game is currently running on
-| `RETRO_STANDARD`<br>`RETRO_MOBILE` | Values for `engine.deviceType`
-| `music.volume` | Current master volume for music
+The engine has several variables of its own, mostly to control game flow and other engine-level things.
+
+### engine.state
+
+- The current engine game loop state, can be set to `RESET_GAME` in order to restart the game
+
+### engine.language
+
+- The language the engine is actively using
+
+### engine.onlineActive
+
+- Whether or not online functionality is enabled for the engine
+  - Can be used in conjunction with `#platform: USE_NETWORKING`
+
+### engine.trialMode
+
+- Whether or not the game is built as a "trial version"
+  - Basically always false
+
+### engine.deviceType
+
+- The current device type the game is currently running on
+
+### RETRO_STANDARD | RETRO_MOBILE
+
+- Device types for `engine.deviceType`
 
 ## Misc
 
