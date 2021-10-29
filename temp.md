@@ -1,7 +1,13 @@
 # RetroScript V4 Handbook
 
 <!-- TODO: write an actual intro -->
-This is a work-in-progress handbook for RetroScript V4. As such, please note that some things may be incomplete or otherwise lacking.
+<!-- This is a work-in-progress handbook for RetroScript V4. As such, please note that some things may be incomplete or otherwise lacking. -->
+
+This is a handbook that details RSDK's RetroScript, more specifically the version found in RSDK V4. Please note that this wiki is always in-progress, so some things may be incomplete or otherwise lacking.
+
+<!--  TODO: believe it or not, this is a lie
+      make it a truth instead   -->
+This wiki has been split into several sections for ease of reading. Please use the table of contents to navigate through this wiki in order to find what you need.
 
 ## Introduction to RSDK and RetroScript
 
@@ -18,12 +24,13 @@ RetroScript V4 is the scripting language used in RSDKV4, or the version of the R
 - Specifically designed to create object code, making it easy to create objects
 
 <!-- However, because of this, there are also many drawbacks which can add a challenge for more experienced programmers: -->
-As with any programming language, it is important to know the formatting of RetroScript and how the syntax works. Although it is similair to other programming languages, there are also small things to note, such as:
+As with any programming language, it is important to know the formatting of RetroScript and how the syntax works. Although it is similar to other programming languages, there are also small things to note, such as:
 
-<!-- TODO: Below is incorrect, needs updating. Mainly customvariables point (static values) and int types point (menus) -->
+<!-- TODO: Below is incorrect, needs updating. Mainly customvariables point (static values)  -->
 
 - Line breaks are regarded as the end of a code line
   - Semicolons are only to be used in static variable declarations, using them as a line break will not work
+- CRLF line endings are used, not LF
 - Custom variables cannot be defined. One must use the temporary built-in variables (discussed later in the handbook)
 - There are no data types other than integers. No decimal places (floats) or strings can be stored, except for passing some string constants to some built-in functions
 - User-defined functions cannot be passed any parameters. All variables are however kept the same, so it is possible to use the built-in variables as a “passing” method
@@ -137,7 +144,7 @@ Since RetroScript does not use braces, there are specific keyword pairs that get
   - `foreach (objectType, store, type)`
     - iterates every object of type `objectType` and sets `store` to the object’s slotID
       - recommended to use `TypeName[objectName]`rather than numerical types
-      - object type can be `0` go through all objects
+      - `objectType` can be `0` go through all objects
     - `type` is either `ALL_ENTITIES` or `ACTIVE_ENTITIES`
   - `next` - use as the “ending brace"
 
@@ -754,7 +761,106 @@ RetroScript is an object-oriented programming langauge, and as such, code cannot
 
 ## Stages
 
-Stages themselves are unable to have code attached to them, but 
+Stages themselves are unable to have code attached to them, but there are several variables that are associated with stages nonetheless. Additionally, stages can have an object specific to them created in order to run code specific to this stage, as well as a global object having code that should be shared between all stages. Things that would normally need to be done by specific stages include palette cycles and animated tiles, but there is also much more.
+
+<!-- TODO: Reorganize this, this order is pretty bad -->
+
+
+
+### stage.state
+
+- The stage's current state
+
+### stage.milliSeconds
+### stage.seconds
+### stage.minutes
+
+- Timer values for the current stage
+  - These are automatically set if `stage.TimeEnabled` is `true`
+
+### stage.timeEnabled
+
+- Determines whether time should increase or not
+
+### stage.listPos
+
+- The ID of the next stage to load
+  - Based on, as the name implies, the stage's position on the stage list
+
+### stage.activeList
+
+- The active list to load stages from, ID's are below
+
+### PRESENTATION_STAGE | REGULAR_STAGE | BONUS_STAGE | SPECIAL_STAGE
+
+- List ID's for `stage.activeList`
+
+### stage.listSize[index]
+
+- The amount of stages in stage list `index`
+  - ID's for use are provided above
+
+### LoadStage()
+
+- Loads a stage with an ID of `stage.listPos` from `stage.activeList`
+  - All objects and their object values will be refreshed, although global variables will remain
+  - In order to keep an object between different scenes, `CopyObject` can be used
+
+### stage.actNum
+
+- The act number of the currently loaded stage
+
+### stage.pauseEnabled
+
+- Determines whether or not the game can be paused
+
+### stage.curXBoundary1
+### stage.curXBoundary2
+### stage.curYBoundary1
+### stage.curYBoundary2
+
+- The stage’s main camera boundaries, the camera will not go beyond these
+
+### stage.newXBoundary1
+### stage.newXBoundary2
+### stage.newYBoundary1
+### stage.newYBoundary2
+
+- The stage’s other camera boundaries, the camera will not go beyond these, either
+  - These are used when setting new camera boundaries
+
+### stage.deformationData0[index]
+### stage.deformationData1[index]
+### stage.deformationData2[index]
+### stage.deformationData3[index]
+
+- The layer deformation data arrays
+  - 0 & 1 are used for the FG Layer (0 being for above water, 1 being for below water)
+  - 2 & 3 are used for the BG Layers (2 being for above water, 3 being for below water)
+
+### stage.waterLevel
+
+- The stage's current water level
+
+### stage.activeLayer[index]
+
+- Drawable layer ID's, with index 0 being the lowest and index 3 being the highest<br>Any layers that are not set with this array or are set to 9 will not be drawn
+
+### stage.midPoint
+
+- Any active layers above this value will draw only tiles on the high Visual Plane
+  - Otherwise only tiles on the low Visual Plane will be drawn
+
+### stage.playerListPos
+
+- The current player selection
+  - Persists between scene reloads
+
+### stage.debugMode
+
+- Whether debug mode is enabled or not
+
+### stage.entityPos
 
 <!-- TODO: a lot get someone else to do this -->
 
@@ -795,7 +901,7 @@ Although unconventional, menus can also be used to load raw data which can then 
 
 ### MENU_1 | MENU_2
 
-- Menu IDs used for menu parameters
+- Menu ID's used for menu parameters
 
 ### menu1.Selection | menu2.Selection
 
