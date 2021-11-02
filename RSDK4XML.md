@@ -30,7 +30,7 @@ In this example, two global variables are created; `options.remixedMusic` and `o
 
 ## Palettes
 
-Although a bit obtuse, the XML support also allows for changing the global palette. I say that because, instead of having you input a packed color for each color, you have to provide the R, G, and B values separately. However, it isn't my place to complain about it, so let's get on to the useful info. The format allows all 256 colors across the 8 palettes to be replaced, the format it follows is
+Although it may be a bit tedious, the XML support also allows for changing the global palette. I say that because, instead of having you input an already packed color for each index, you have to provide the R, G, and B values separately. However, it isn't my place to complain about it, so let's get on to the useful info. The format allows all 256 colors across the 8 palettes to be replaced, the format it follows is
 
 ```xml
 <palette>
@@ -156,6 +156,74 @@ An example would be the following.
 ```
 
 This would add stage `LEVEL EDITOR` to the `bonusStages` list, using act `1` of the stage and highlighting it because `highlight` is set to true.
+
+
+## Big example
+
+Now, let's take everything we've learned and make one big game.xml file.
+
+<!-- Yeah I kinda just put gibberish in these examples, I wouldn't think of anything better so this'll have to do -->
+
+```xml
+<?xml version="1.0"?>
+<game>
+    <variables>
+        <variable name="ANI_STAND_N" value="0"> </variable>
+        <variable name="ANI_STAND_T" value="1"> </variable>
+        <variable name="ANI_THINK_N" value="2"> </variable>
+        <variable name="ANI_THINK_T" value="3"> </variable>
+    </variables>
+
+    <palette>
+        <color bank="0" index="0" r="0" g="115" b="123"> </color>
+        <color bank="0" index="1" r="41" g="33" b="0"> </color>
+        <color bank="0" index="2" r="74" g="57" b="16"> </color>
+        <color bank="0" index="3" r="99" g="74" b="16"> </color>
+        <color bank="0" index="4" r="123" g="90" b="16"> </color>
+        <color bank="0" index="5" r="156" g="123" b="16"> </color>
+        <color bank="0" index="6" r="198" g="156" b="16"> </color>
+        <color bank="0" index="7" r="231" g="189" b="24"> </color>
+        <color bank="0" index="8" r="247" g="231" b="165"> </color>
+        <color bank="0" index="9" r="123" g="107" b="82"> </color>
+        <color bank="0" index="10" r="156" g="140" b="115"> </color>
+        <color bank="0" index="11" r="181" g="173" b="156"> </color>
+        <color bank="0" index="12" r="206" g="198" b="181"> </color>
+        <color bank="0" index="13" r="231" g="222" b="206"> </color>
+        <color bank="0" index="14" r="247" g="247" b="239"> </color>
+        <color bank="0" index="15" r="132" g="66" b="24"> </color>
+    </palette>
+
+    <objects>
+        <object name="Character 1" script="Global/Char1.txt" forceLoad="false"> </object>
+        <object name="Character 2" script="Global/Char2.txt" forceLoad="false"> </object>
+        <object name="Character 3" script="Global/Char3.txt" forceLoad="false"> </object>
+        <object name="Camera Control" script="Global/CControl.txt" forceLoad="false"> </object>
+    </objects>
+
+    <sounds>
+        <soundfx name="Turtle" path="Global/TurtleCol.wav"> </soundfx>
+        <soundfx name="Matte" path="Global/Fold.wav"> </soundfx>
+        <soundfx name="Cure" path="Global/Got.wav"> </soundfx>
+        <soundfx name="Car" path="Global/Hang.wav"> </soundfx>
+    </sounds>
+
+    <players>
+        <player name="VIS"> </player>
+        <player name="KEI"> </player>
+    </players>
+
+    <presentationStages>
+        <stage name="TITLE SCREEN" folder="title" id="1" highlight="true"> </stage>
+    </presentationStages>
+
+    <regularStages>
+        <stage name="LAKE ZONE 1" folder="Lake" id="1" highlight="true"> </stage>
+        <stage name="2" folder="Lake" id="2" highlight="false"> </stage>
+        <stage name="LOBBY ZONE" folder="THLBYNo2" id="2" highlight="true"> </stage>
+    </regularStages>
+```
+
+This (rather large) example will do a bunch of things. First, it will create the global variables `ANI_STAND_N`, `ANI_STAND_T`, `ANI_THINK_N`, and `ANI_THINK_T`. They will have default values going from `0` to `3`, in the order they appear in. Then, the global palette will be set to the colors set in the XML. Not much else that I can say here, so let's move on. Next, 4 global objects will be made; `Character 1`, `Character 2`, `Character 3`, and `Camera Control`. Their script paths will be `Global/Char1.txt`, `Global/Char2.txt`, `Global/Char3.txt`, and `Global/CControl.txt`. They will all be added to the global objects list, rather than the end of the stage objects list. After that, 4 global SFX will be made: `Turtle`, `Matte`, `Cure`, and `Car`. Their paths will be `Global/TurtleCol.wav`, `Global/Fold.wav`, `Global/Got.wav`, and `Global/Hang.wav`, respectively. Next, 2 players will be added to the list, those being `VIS` and `KEI`. Finally, stages get added to the list. The first one is `TITLE SCREEN` on the `presentationStages` list, with it using act `1` of folder `title`, and being able to get highlighted on the dev menu. Next, `regularStages` are added. In order, `LAKE ZONE 1`, (LAKE ZONE) `2`, and `LOBBY ZONE` are added. The former two pull from folder `Lake` while the last one pulls from THLBYNo2. The acts they use are `1`, `2`, and `1`, in that order. Only `LAKE ZONE 2` doesn't get highlighted on the menu, because it doesn't have anything to highlight. All other entries get highlighted.
 
 
 ## Conclusion
