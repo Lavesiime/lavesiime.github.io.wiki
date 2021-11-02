@@ -585,7 +585,7 @@ Sprites are stored in the `gif` format in the `Data/Sprites/` directory. The she
 ### EditFrame(int frame, int pivotX, int pivot, int width, int height, int sprX, int sprY)
 
 - Edits spriteframe `frame` of the current object to use the new values specified
-  - Values follow same format as `SpriteFrame`
+  - Values follow same format as `SpriteFrame`, see above
 
 ### DrawSprite(int frame)
 
@@ -644,7 +644,7 @@ Sprites are stored in the `gif` format in the `Data/Sprites/` directory. The she
   - If `showAllDigits` is 0, then only valid digits will be drawn
     - Otherwise, `digitCnt` digits will be drawn, with extras being `0`
 
-### DrawActName(int startingFrame, int XPos,` <br>` int YPos, int align, int unknown,`<br> `int unknown2, int spacing)
+### DrawActName(int startingFrame, int XPos, int YPos, int align, int unknown, int unknown2, int spacing)
 
 - Draws the loaded stage’s act name 
   - Uses 26 frames, starting from `startingFrame`
@@ -730,6 +730,7 @@ Palettes are stored within the `Data/Palettes/` directory. Palettes should be in
 ### GetPaletteEntry(int palID, int index, var store)
 
 - Gets the palette entry at `index` from `palID` and sets it to store
+  - Color set to `store` is packed RGB value, format of `0xRRGGBB`
 
 ### SetPaletteFade(int dstPal, int srcPalA, int srcPalB, int blendAmount, int startIndex, int endIndex)
 
@@ -939,7 +940,7 @@ Although unconventional, menus can also be used to load raw data which can then 
 
 ### DrawMenu(int menu, int XPos, int YPos)
 
-- Draws menu `menu` at `Xpos` and `YPos` using screen-space position (`0, 0` is top left, `1, 0` is 1 px to the right)
+- Draws menu `menu` at `XPos` and `YPos` using screen-space position (`0, 0` is top left, `1, 0` is 1 px to the right)
 
 ### GetVersionNumber(int menu, int highlight)
 
