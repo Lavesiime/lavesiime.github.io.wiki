@@ -47,7 +47,6 @@ As previously mentioned, you can only have 1 single arithmetic expression in a l
   - `-=` - subtraction
   - `*=` - multiplication
   - `/=` - division, rounding down (flooring)
-  - `%=` - division, remainder (modulo)
 - Bit math
   - `<<=` - shift left
   - `>>=` - shift right
@@ -253,8 +252,8 @@ while (x < 10) {
 
 ```cpp
 while x < 10
-     x++
-     if y == 5
+      x++
+      if y == 5
           break
       end if
 loop
@@ -335,17 +334,19 @@ Custom functions are defined by using `function [name]` to start a function and 
 <tr>
 <td>
 
+<!-- MyFunc(x) // Pass x (not it’s value) -->
+
 ```cpp
 MyFunc(y);
 
 ObjectMain() {
      x = 5; // x is 5
-     MyFunc(x) // Pass x (not it’s value)
+     x = MyFunc(x) // Pass x to MyFunc and set x to this new output from x
      // x is 7
 }
 
 MyFunc(y) {
-     x += 2; //Increase x by 2
+     x += 2; // Increase x by 2
      return;
      x += 5; // This line doesn’t hit
 }
@@ -667,7 +668,7 @@ Sprites are stored in the `gif` format in the `Data/Sprites/` directory. The she
 
 ### ClearDrawList(int layer)
 
-- Removes all entries in drawList `layer
+- Removes all entries in drawList `layer`
 
 
 ## Animations
@@ -746,9 +747,11 @@ Palettes are stored within the `Data/Palettes/` directory. Palettes should be in
 
 ## Object
 
-RetroScript is an object-oriented programming langauge, and as such, code cannot be run from outside an object. `index`
+RetroScript is an object-oriented programming langauge, and as such, code cannot be run from outside an object. Each object has a hundred or so values available for use, a far step up from RSDKv3's 25 or so.
 
-<!-- TODO: a lot get someone else to do this -->
+`index` is the index of the target object. Appending `+` or `-` to a number will instead look at the object based on an offset from the current object's position. Additionally, `index` is optional, not including it will refrence the current object. 
+
+<!-- TODO: a lot -->
 
 | Function | Description
 |-|-
@@ -771,6 +774,10 @@ Stages themselves are unable to have code attached to them, but there are severa
 ### stage.state
 
 - The stage's current state
+
+### STAGE_RUNNING | STAGE_PAUSED | STAGE_FROZEN | STAGE_2P
+
+- IDs for `stage.state`
 
 ### stage.milliSeconds
 ### stage.seconds
@@ -863,36 +870,23 @@ Stages themselves are unable to have code attached to them, but there are severa
 
 ### stage.entityPos
 
+- Exact purpose unknown, seems to be a misnomer
+  - Looks to be the same as `object.entityPos`
+
+### SetLayerDeformation(int deformID, int deformA, int deformB, int type, int offset, int count)
+
+- Sets the deformation of the deformation data array of `deformID` based on the `deform` values
+
+### GetTileLayerEntry(var store, int layer, int chunkX, int chunkY)
+
 <!-- TODO: a lot get someone else to do this -->
 
 | Function | Description
 |-|-
-| `LoadStage()` | Loads a stage based on `stage.ListPos` & `stage.ActiveList`
-| `stage.listPos` | The stage index in the active stage list<br>Recommended to use `StageName[name]` instead of IDs
-| `stage.activeList` | The active stage list to load stages from
-| `stage.listSize[index]` | The amount of stages that are in stage list `index`. Uses current stage list if no `index` given
 | `StageName[name]` | Use this to get the ID of a Stage based on its name<br>EX: `GREEN HILL ZONE 1` has an stgID of 0 in Sonic 1, so using `StageName[GREEN HILL ZONE 1]` would be the same as using `0`<br><br>Note that `StageName` only reads the list `stage.activeList` is set to, so setting `stage.activeList` to<br>`SPECIAL_STAGE` and doing `StageName[GREEN HILL ZONE 1]` would be invalid because<br>`GREEN HILL ZONE 1` isn't on the special stage list, only the regular stage list
-| `PRESENTATION_STAGE`<br>`REGULAR_STAGE`<br>`BONUS_STAGE`<br>`SPECIAL_STAGE` | IDs for the 4 stage lists that can be used to store stages<br>Meant to be used with `stage.activeList` and `stage.listSize`
-| `stage.minutes`<br>`stage.seconds`<br>`stage.milliSeconds` | Timer values for the current stage<br> These are automatically set for you if `stage.TimeEnabled` is `true`
-| `stage.timeEnabled ` | Determines whether the timer should increase or not
-| `stage.pauseEnabled` | Determines whether or not the player should be able to pause the game
-| `stage.curXBoundary1`<br>`stage.curXBoundary2`<br>`stage.curYBoundary1`<br>`stage.curYBoundary2` | The stage’s main camera boundaries, the camera will not go beyond these
-| `stage.newXBoundary1`<br>`stage.newXBoundary2`<br>`stage.newYBoundary1`<br>`stage.newYBoundary2` | The stage’s other camera boundaries, the camera will not go beyond these,<br>however these are used when setting new camera boundaries
-| `stage.deformationData0[index]`<br>`stage.deformationData1[index]`<br>`stage.deformationData2[index]`<br>`stage.deformationData3[index]` | The layer deformation data arrays<br>0 & 1 are used for the FG Layer (0 being for above water, 1 being for below water),<br>while 2 & 3 are used for BG Layers (2 being for above water, 3 being for below water)
 | `SetLayerDeformation(int deformID,`<br>`int deformA, int deformB, int type,`<br>`int offset, int count)` | Current master volume for music
-| `stage.activeLayer[index]` | Drawable layer IDs, with index 0 being the lowest and index 3 being the highest<br>Any layers that are not set with this array or are set to 9 will not be drawn
-| `stage.midpoint` | Any active layers above this value will draw only tiles on the high Visual Plane,<br>otherwise they will only draw tiles on the low Visual Plane
-| `stage.state` | The stage’s current state
-| `STAGE_RUNNING`<br>`STAGE_PAUSED`<br>`STAGE_FROZEN`<br>`STAGE_2P` | Stage state IDs
-| `stage.playerListPos` | The current player ID, based on the gameconfig’s player list
-| `stage.debugMode ` | Determines if debug mode is active or not
-| `stage.entityPos` | The current slotID of the object being run, same as `object.entityPos`
 | `GetTileLayerEntry(var store,`<br>`int layer, int chunkX, int chunkY)` | Gets the `chunkID` of the chunk at `chunkX`, `chunkY` on tileLayer `layer` and stores it in `store`
 | `SetTileLayerEntry(int value,`<br>`int layer, int chunkX, int chunkY)` | Sets the `chunkID` of the chunk at `chunkX`, `chunkY` on tileLayer `layer` and sets the index to `value`
-| `music.volume` | Current master volume for music
-| `music.volume` | Current master volume for music
-| `music.volume` | Current master volume for music
-| `music.volume` | Current master volume for music
 
 ## Menus
 
@@ -946,6 +940,56 @@ Although unconventional, menus can also be used to load raw data which can then 
 
 - A rather specialised function that adds the game's verion number as text to `menu`, highlighted if `highlight` is set to true
 
+### Example
+
+<table>
+<tr>
+<td> RetroScript (with custom variables) </td>
+</tr>
+<tr>
+<td>
+
+```cpp
+event ObjectMain
+  // Act on input
+  if inputPress.up == true
+    menu1.selection++
+  else
+    if inputPress.down == true
+      menu1.selection--
+    end if
+  end if
+
+  // Limit selections to 0-3
+  if menu1.selection < 0
+    menu1.selection = 0
+  else
+    if menu1.selection > 3
+      menu1.selection = 3
+    end if
+  end if
+end event
+
+event ObjectDraw
+  // Draw MENU_1 20 px from the top of the screen and at the middle of the screen
+  DrawMenu(MENU_1, screen.xcenter, 20)
+end event
+
+event ObjectMain
+  LoadSpriteSheet("UI/MenuFont.gif")
+  SetupMenu(MENU_1, 0, 3, 2)
+  AddMenuEntry(MENU_1, "PLAYER 1", 1)
+  AddMenuEntry(MENU_1, "PLAYER 2", 1)
+  AddMenuEntry(MENU_1, "SETTINGS", 1)
+  AddMenuEntry(MENU_1, "EXIT", 1)
+  menu1.selection = 0
+end event
+```
+
+</td>
+</tr>
+</table>
+
 ## Engine
 
 The engine has several variables of its own, mostly to control game flow and other engine-level things.
@@ -979,6 +1023,8 @@ The engine has several variables of its own, mostly to control game flow and oth
 ## Misc
 
 Things that don't really fit into any other category but are still nonetheless very important.
+
+Note: Do this last so that you know what to put and and to leave out
 
 | Function | Description
 |-|-
