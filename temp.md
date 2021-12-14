@@ -335,14 +335,12 @@ Custom functions are defined by using `function [name]` to start a function and 
 <tr>
 <td>
 
-<!-- MyFunc(x) // Pass x (not it’s value) -->
-
 ```cpp
 MyFunc(y);
 
 ObjectMain() {
      x = 5; // x is 5
-     x = MyFunc(x) // Pass x to MyFunc and set x to this new output from x
+     x = MyFunc(x) // Pass x (not it’s value)
      // x is 7
 }
 
@@ -1573,6 +1571,13 @@ Sets an achievement’s status to Status. Status 100 is achieved, anything else 
 Recomended to use `AchievementName[]` to get achievement IDs.
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1588,6 +1593,13 @@ Initializes a 2P VS session <br>
 `gameLength` and `itemMode` are how many matches there will be and what type of item boxes to use, respectively
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1602,6 +1614,13 @@ Disconnect2PVS()
 Ends the currently active 2P VS session
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1616,6 +1635,13 @@ SendEntity(int entityID, int unused)
 Sends the entity in slot `entityID` to the other player in the VS session.
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1630,6 +1656,13 @@ SendValue(int value, int unused)
 Sends `value` to the other player in the VS session
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1645,6 +1678,13 @@ Receives (and loads) the next entity in the stack from the other player. <br>
 If `incrementSlot` is true then the entity is removed from the stack.
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1661,6 +1701,13 @@ If incrementSlot is true then the value is removed from the stack.
 
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1678,6 +1725,13 @@ The other player does not have to manually receive this value as it will be set 
 
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1693,6 +1747,13 @@ Attempts to display a promotional popup. <br>
 __Note__: This function does nothing in the decompilation version, as it has no advertisements.
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1708,6 +1769,13 @@ Plays a haptic effect on the controller/mobile device. <br>
 The parameters of this function are unknown and therefore this does nothing in the decompilation version.
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1722,6 +1790,13 @@ SetNetworkGameName(int unused, string name)
 Sets the game name of the network to `name`.
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1736,6 +1811,13 @@ ExitGame()
 Simply exits the game
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1750,6 +1832,13 @@ OpenModMenu()
 Opens the dev-menu based mod menu
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1764,6 +1853,13 @@ AddAchievement(int unused, string name)
 Adds a new achievement with the name `name`.
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1780,6 +1876,13 @@ Sets the description of the achievement with id, to description <br>
 Use `AchievementName[]` to get achievement IDs
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1794,6 +1897,13 @@ ClearAchievements()
 Clears all loaded achievements
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1808,6 +1918,13 @@ GetAchievementCount()
 Gets the amount of loaded achievements and stores the value in `checkResult`
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1823,6 +1940,13 @@ Gets the status of achievement id and stores the value in `checkResult` <br>
 Use `AchievementName[]` to get achievement IDs
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1838,6 +1962,13 @@ Gets the name of the achievement `id` and adds it as a new row to `textMenu` <br
 Use `AchievementName[]` to get achievement IDs
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1854,6 +1985,13 @@ Use `AchievementName[]` to get achievement IDs
 
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1868,6 +2006,13 @@ SetScreenWidth(int width, int unused)
 Sets the internal screen width of the game to be `width`
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1883,6 +2028,13 @@ Sets the scale of the window size to `scale` <br>
 Any value below 1 is invalid and will break the window
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1897,6 +2049,13 @@ SetWindowFullScreen(bool fullscreen, int unused)
 Sets the window to fullscreen or windowed, depending on the value of `fullscreen`
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1911,6 +2070,13 @@ GetModCount()
 Gets the amount of loaded mods (not active) and stores the value in `checkResult`
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1926,6 +2092,13 @@ Gets the name of the mod `id` and adds it as a new row to `textMenu` <br>
 If `highlight` is set, the row will be highlighted
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1941,6 +2114,13 @@ Gets the description of the mod `id` and adds it as a new row to `textMenu` <br>
 If `highlight` is set, the row will be highlighted
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1956,6 +2136,13 @@ Gets the author of the mod `id` and adds it as a new row to `textMenu` <br>
 If highlight is set, the row will be highlighted
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1972,6 +2159,13 @@ If `highlight` is set, the row will be highlighted
 
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -1986,6 +2180,13 @@ GetModActive(int id, int unused)
 Gets the active flag of mod `id` and stores the value in `checkResult`
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
@@ -2001,6 +2202,13 @@ Sets the active flag of mod `id` to `active` <br>
 (`0`/`false` or `1`/`true`)
 
 </td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
 
 <tr>
 <td>
