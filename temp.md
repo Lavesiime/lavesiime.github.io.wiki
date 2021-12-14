@@ -13,17 +13,18 @@ This wiki has been split into several sections for ease of reading. Please use t
 
 ### About RSDK
 
-The Retro Engine Software Development Kit (Retro-Engine or RSDK) is a primarily 2D game engine with many “old-school” graphics effects, including palette-based graphics and functionality akin to “Mode 7” on the SNES. The dubbed the Retro Sonic Engine, the first game made with the RSDK was Retro-Sonic in 2020. Then, the engine was later upgraded in 2021 to be used in Sonic Nexus. RSDKv3, the 3rd version which was previously thought to be RSDKV2, was only used in the Sonic CD (2011) remaster. Then, the engine was then upgraded to RSDKv4, previously thought to be RSDKvB, for the Sonic 1 and 2 mobile remasters and likely the Sonic 3 proof-of-concept, using an updated version of RetroScript with more built-ins. Mania uses RSDKv5, the latest officially used version of RSDK, which uses a transpilable version of RetroScript. Versioning for RSDK has followed the editor’s version since v3. RetroScript remains officially unnamed, though it was previously confused with TaxReciept, which is Retro-Sonic's bytecode.
+The Retro Engine Software Development Kit (Retro-Engine or RSDK) is a primarily 2D game engine with many “old-school” graphics effects, including palette-based graphics and functionality akin to “Mode 7” on the SNES. The dubbed the Retro Sonic Engine, the first game made with the RSDK was Retro-Sonic in 2002. Then, the engine was later upgraded in 2008 to be used in Sonic Nexus. RSDKv3, the 3rd version which was previously thought to be RSDKv2, was only used in the Sonic CD (2011) remaster. From there, the engine was then upgraded to RSDKv4, previously thought to be RSDKvB, for the Sonic 1 and 2 mobile remasters and likely the Sonic 3 proof-of-concept, using an updated version of RetroScript with more built-ins. Mania uses RSDKv5, the latest officially used version of RSDK, which uses a transpilable version of RetroScript. Versioning for RSDK has followed the editor’s version since v3. RetroScript remains officially unnamed, though it was previously confused with TaxReciept, which is Retro-Sonic's bytecode.
 
 ### About RetroScript
 
-RetroScript V4 is the scripting language used in RSDKV4, or the version of the Retro Engine to first be released in 2013. It is a simple object-oriented language with a somewhat syntax similar to that of Visual Basic or Python. Because of it being a scripting language, it offers many benefits compared to a typical language such like C:
+RetroScript V4 is the scripting language used in RSDKv4, or the version of the Retro Engine to first be released in 2013. It is a simple object-oriented language with a somewhat syntax similar to that of Visual Basic or Python. Because of it being a scripting language, it offers many benefits compared to a typical language such like C:
 
 - Scripts are recompiled when a stage is loaded/restarted
   - Changes are incredibly easy to make and test almost instantly
 - Specifically designed to create object code, making it easy to create objects
 
-<!-- However, because of this, there are also many drawbacks which can add a challenge for more experienced programmers: -->
+<!-- However, because of this, there are also many drawbacks which can add a challenge for more experienced programmers:
+     The above sounds scary and might scare off new people isn't what we want, say that it instead has its "quirks" -->
 As with any programming language, it is important to know the formatting of RetroScript and how the syntax works. Although it is similar to other programming languages, there are also small things to note, such as:
 
 <!-- TODO: Below is incorrect, needs updating. Mainly customvariables point (static values)  -->
@@ -130,20 +131,20 @@ Since RetroScript does not use braces, there are specific keyword pairs that get
   - `if [statement]` - `[statement]` is a single boolean expression
   - `else`
   - `endif` - use as the “ending brace”
-  - **There is no such thing as a direct else-if in RetroScript**. To achieve an else-if, one must make a new if statement on a new line and close it properly
+  - There is no such thing as a direct else-if in RetroScript. To achieve an else-if, one must make a new if statement on a new line and close it properly
 - While statements:
   - `while [statement]` - `[statement]` is a single boolean expression as shown above
-  - `loop` - use as the “ending brace”
+  - `loop` - used as the “ending brace”
 - Switch statements:
   - `switch [variable]` - `[variable]` is the variable to check for
   - `case [int/alias]` - `[int/alias]` is an integer or alias to check if the variable is equal to
   - `endswitch` - use as the “ending brace”
   - Switches behave similarly as they do in C; `default` is optional and `break` is used in cases to stop fallthrough
 - Foreach statements:
-  - `foreach (objectType, store, type)`
-    - iterates every object of type `objectType` and sets `store` to the object’s slotID
+  - `foreach (objectGroup, store, type)`
+    - iterates every object of in group `objectGroup` and sets `store` to the object’s slotID
       - recommended to use `TypeName[objectName]`rather than numerical types
-      - `objectType` can be `0` go through all objects
+      - `objectGroup` can be `GROUP_ALL` go through all objects
     - `type` is either `ALL_ENTITIES` or `ACTIVE_ENTITIES`
   - `next` - use as the “ending brace"
 
@@ -747,21 +748,222 @@ Palettes are stored within the `Data/Palettes/` directory. Palettes should be in
 
 ## Object
 
-RetroScript is an object-oriented programming langauge, and as such, code cannot be run from outside an object. Each object has a hundred or so values available for use, a far step up from RSDKv3's 25 or so.
+RetroScript is an object-oriented programming langauge, and as such, code cannot be run from outside an object. Each object has about a hundred values available for use, a far step up from RSDKv3's mere 25 or so.
 
 `index` is the index of the target object. Appending `+` or `-` to a number will instead look at the object based on an offset from the current object's position. Additionally, `index` is optional, not including it will refrence the current object. 
 
 <!-- TODO: a lot -->
 
-| Function | Description
-|-|-
-| `music.volume` | Current master volume for music
-| `music.volume` | Current master volume for music
-| `music.volume` | Current master volume for music
-| `music.volume` | Current master volume for music
-| `music.volume` | Current master volume for music
-| `music.volume` | Current master volume for music
-| `music.volume` | Current master volume for music
+### object[index].type
+
+- The object's type
+  - Corresponds to an object script path from which the object's code is run
+
+### object[index].groupID
+
+- The object's type group
+  - By default, this matches the object's type, but it can be set to another value by script
+    - `0x1000` upwards are never assigned by default, so they can work just fine for custom groups
+  - Commonly used in `foreach` statements
+
+### object[index].propertyValue
+
+- The object's property value, or a variation value to indicate which version of an object to use
+  - Comparable to "subtypes"
+
+### object[index].state
+
+- The object's current state
+  - Can be used in any way by the object, whether it be a numbered state, a function pointer, or etc.
+
+### object[index].angle
+
+- The object's tile angle
+  - Usually set via ProcessObjectMovement()
+  - Not to be confused with `object.rotation`, which is how much to rotate the object when drawing
+
+### object[index].rotation
+
+- The object's rotation
+  - Used with `DrawSprite[Screen]FX` and `FX_ROTATE` or `FX_ROTOZOOM`
+  - Meant for visual effects
+
+### object[index].scale
+
+- The object's scale
+  - Used with `DrawSprite[Screen]FX` and `FX_SCALE`, `FX_ROTOZOOM`, or `FX_TINT`
+  - Uses a 9-bit bitshifted value, so 0x200 (512) == 1.0
+
+### object[index].alpha
+
+- The object's transparency
+  - Between 0 and 255
+
+### object[index].animation
+
+- The object's current animation
+  - Used by `ProcessAnimation()`
+  - Between 0 and 255
+
+### object[index].prevAnimation
+
+- The object's animation from the previous frame
+  - Used by `ProcessAnimation()`
+  - Between 0 and 255, same range as `object.animation`
+
+### object[index].animationTimer
+
+- A timer used in processing animations for the object
+  - Used by `ProcessAnimation()`
+
+### object[index].animationSpeed
+
+- The object's animation speed
+  - Used by `ProcessAnimation()`
+
+### object[index].xpos | object[index].ypos
+
+- The object's X and Y position
+  - Uses world-space position (`0, 0` is top left, `0x10000, 0` is 1 px to the right)
+
+### object[index].ixpos | object[index].iypos
+
+- The object's X and Y position, but truncated to screen-space position (`0, 0` is top left, `1, 0` is 1 px to the right)
+
+### object[index].lookPosX | object[index].lookPosY
+
+- The camera offset from the player's position
+
+### object[index].xvel | object[index].yvel
+
+- The object's X and Y velocities
+  - World-space
+
+### object[index].speed
+
+- The object's speed
+  - World-space
+
+### object[index].priority
+
+- The object’s priority value, determines how the engine handles object activity
+  - Set to `PRIORITY_ACTIVE_BOUNDS` by default
+
+### object[index].drawOrder
+
+- The object's drawing layer
+  - Manages what `drawList` the object is placed in
+  - 3 is default
+
+### object[index].direction
+
+- The object's direction
+  - Determines which way to flip the sprite if using `DrawSprite[Screen]FX`
+
+### FLIP_NONE | FLIP_X | FLIP_Y | FLIP_XY
+
+- ID's for `object.direction`
+
+### object[index].inkEffect
+
+- Determines the blending mode used by `DrawSprite[Screen]FX` with `FX_INK`
+
+### object[index].value0 | object[index].value1 ... object[index].value47
+
+- 47 integer variables used for long-term storage. What they are used for varies between every object.
+- Individual values can be retrieved via `GetObjectValue` and set via `SetObjectValue`
+
+### GetObjectValue(int store, int index, int objectPos)
+
+- Gets `object[objectPos].value[index]` and sets it to `store`
+
+### SetObjectValue(int value, int index, int objectPos)
+
+- Sets `object[objectPos].value[index]` to the value of `value`
+
+### object[index].collisionMode
+
+- The object's collision mode
+
+### CMODE_FLOOR | CMODE_LWALL | CMODE_ROOF | CMODE_RWALL
+
+- ID's for `object.collisionMode`
+
+### object[index].collisionPlane
+
+- The object's collision plane
+  - Either `0` or `1`
+
+### object[index].controlMode
+
+- The object's control mode
+  - 0 by default
+
+### object[index].controlLock
+
+- The object's control lock timer
+
+### object[index].pushing
+
+- The object's pushing flag
+  - Usually set by collision functions
+
+### object[index].visible
+
+- Determines if the object is visible or not
+  - Object's draw event is only called if this is true
+
+### object[index].tileCollisions
+
+- Determines if the object will interact with tiles or not
+
+### object[index].objectInteractions
+
+- Determines if the object will interact with other objects
+
+### object[index].gravity
+
+- The object's gravity state
+
+### GRAVITY_GROUND | GRAVITY_AIR
+
+- ID's for `object.gravity`
+
+### object[index].up | object[index].down | object[index].left
+### object[index].right | object[index].jumpPress | object[index].jumpHold
+
+- Object input buffer values
+  - Generally set via ProcessPlayerControl()
+  - Per-object values, not to be confused with `inputDown.up` or `inputPress.left` and such
+
+### object[index].scrollTracking
+
+- Determines if the object will track the object's position or simply follow it instead
+
+### object[index].floorSensorL | object[index].floorSensorC | object[index].floorSensorR
+### object[index].floorSensorLC | object[index].floorSensorRC
+
+- Object collision censors for when on the ground
+  - True if there was collision, false if there wasn't
+
+### object[index].collisionLeft | object[index].collisionTop
+### object[index].collisionRight | object[index].collisionBottom
+
+- The object's active hitbox based on the loaded animation file and `object.animation`/`object.frame` values
+
+### SetObjectRange(int range)
+
+- Sets the update ranges for all objects
+  - `range` is how wide the“screen range should be
+  - The default values are the same as `SetObjectRange(424)`
+
+### CopyObject(int destSlot, int srcSlot, int count)
+
+- Copies `count` objects starting from `srcSlot` into slot `destSlot` in the entity list
+  - The active object list has 1184 slots. However, after that, there are anther 1184 slots meant to be used for storage.
+  - These storage slots are kept the same between scene reloads, meaning that they can be used to keep an object between different scenes
+  - EX: `CopyObject(1200, 0, 5)` will copy objects from slot `0`-`4` into slots `1200`-`1204`
+
 
 ## Stages
 
@@ -777,14 +979,14 @@ Stages themselves are unable to have code attached to them, but there are severa
 
 ### STAGE_RUNNING | STAGE_PAUSED | STAGE_FROZEN | STAGE_2P
 
-- IDs for `stage.state`
+- ID's for `stage.state`
 
 ### stage.milliSeconds
 ### stage.seconds
 ### stage.minutes
 
 - Timer values for the current stage
-  - These are automatically set if `stage.TimeEnabled` is `true`
+  - These are automatically set by the engine if `stage.TimeEnabled` is `true`
 
 ### stage.timeEnabled
 
@@ -879,14 +1081,303 @@ Stages themselves are unable to have code attached to them, but there are severa
 
 ### GetTileLayerEntry(var store, int layer, int chunkX, int chunkY)
 
-<!-- TODO: a lot get someone else to do this -->
+- Gets the `chunkID` of the chunk at `chunkX`, `chunkY` on tileLayer `layer` and stores it in `store`
 
-| Function | Description
-|-|-
-| `StageName[name]` | Use this to get the ID of a Stage based on its name<br>EX: `GREEN HILL ZONE 1` has an stgID of 0 in Sonic 1, so using `StageName[GREEN HILL ZONE 1]` would be the same as using `0`<br><br>Note that `StageName` only reads the list `stage.activeList` is set to, so setting `stage.activeList` to<br>`SPECIAL_STAGE` and doing `StageName[GREEN HILL ZONE 1]` would be invalid because<br>`GREEN HILL ZONE 1` isn't on the special stage list, only the regular stage list
-| `SetLayerDeformation(int deformID,`<br>`int deformA, int deformB, int type,`<br>`int offset, int count)` | Current master volume for music
-| `GetTileLayerEntry(var store,`<br>`int layer, int chunkX, int chunkY)` | Gets the `chunkID` of the chunk at `chunkX`, `chunkY` on tileLayer `layer` and stores it in `store`
-| `SetTileLayerEntry(int value,`<br>`int layer, int chunkX, int chunkY)` | Sets the `chunkID` of the chunk at `chunkX`, `chunkY` on tileLayer `layer` and sets the index to `value`
+### SetTileLayerEntry(int value,`<br>`int layer, int chunkX, int chunkY)
+
+- Sets the `chunkID` of the chunk at `chunkX`, `chunkY` on tileLayer `layer` and sets the index to `value`
+
+### Get16x16TileInfo(int store, int tileX, int tileY, int infoType)
+
+- Gets the info of `infoType` of the tile at `tileX`, `tileY` and stores it in `store`
+
+### Set16x16TileInfo(int value, int tileX, int tileY, int infoType)
+
+- Sets the info of `infoType` of the tile at `tileX`, `tileY` and sets it to `value`
+
+
+### TILEINFO_INDEX | TILEINFO_DIRECTION TILEINFO_VISUALPLANE
+### TILEINFO_SOLIDITYA | TILEINFO_SOLIDITYB | TILEINFO_FLAGSA
+### TILEINFO_ANGLEA | TILEINFO_FLAGSB | TILEINFO_ANGLEB
+
+- ID's for `infoType` for `[G/S]et16x16TileInfo`
+  - `TILEINFO_FLAGSB` & `TILEINFO_ANGLEB` are read-only and can only be used with `Get16x16TileInfo()`
+
+### Copy16x16Tile(int dst, int src)
+
+- Copies the tileset image data from `src` to `dst`
+  - Used for animated tiles
+
+### CheckCurrentStageFolder(string folder)
+
+- If the loaded stage's folder matches `folder`, `CheckResult` is set to true
+  - Otherwise, it is set to false
+
+### tileLayer[index].xsize | tileLayer[index].ysize
+
+- The size of tile layer `index` in chunks
+
+### tileLayer[index].type
+
+- The type of rendering that the tile layer `index` uses
+
+### TILELAYER_NOSCROLL | TILELAYER_HSCROLL | TILELAYER_VSCROLL
+### TILELAYER_3DFLOOR | TILELAYER_3DSKY
+
+- ID's for `tileLayer.type`
+
+### tileLayer[index].angle
+
+- The angle of the tile layer
+  - Used for `3DFLOOR` and `3DSKY` rotations
+
+### tileLayer[index].xpos | tileLayer[index].ypos | tileLayer[index].zpos
+
+- The position of the tile layer
+  - Used for `3DFLOOR` and `3DSKY` rotations
+
+
+### tileLayer[index].parallaxFactor | tileLayer[index].scrollSpeed | tileLayer[index].scrollPos
+
+- The parallax values of the tile layer
+
+### tileLayer[index].deformationOffset | tileLayer[index].deformationOffsetW
+
+- The offset for the deformation data arrays when rendering
+
+### hParallax[index].parallaxFactor | vParallax[index].parallaxFactor
+
+- The scroll info’s parallax factor, or relative speed, which determines how many pixels the parallax moves per pixel move of the camera
+
+### hParallax[index].scrollSpeed | vParallax[index].scrollSpeed
+
+- The scroll info’s scroll constant speed which determines how many pixels the parallax moves per frame
+
+### hParallax[index].scrollPos | vParallax[index].scrollPos
+
+- The scroll info’s scroll position, which is how many pixels the parallax is offset from the starting position
+
+### StageName[list - name]
+
+- Used to get the ID of a stage/scene based on its name
+  - EX: `GREEN HILL ZONE 1` has an stgID of 0 in Sonic 1, so using `StageName[R - GREEN HILL ZONE 1]` would be the same as using `0`
+
+
+
+## Input
+
+<table>
+<tr>
+<td> Variables </td> <td> Description </td>
+</tr>
+<tr>
+<td>
+
+```cpp
+inputDown.up
+inputDown.down
+inputDown.left
+inputDown.right
+inputDown.buttonA
+inputDown.buttonB
+inputDown.buttonC
+inputDown.buttonX
+inputDown.buttonY
+inputDown.buttonZ
+inputDown.buttonL
+inputDown.buttonR
+inputDown.start
+inputDown.select
+```
+
+</td>
+<td>
+
+True if the corresponding button/key has been held <br>
+`inputDown.buttonX` through `Z` and `L`/`R` are both mapped to `A`/`B`/`C`
+
+
+</td>
+</tr>
+<tr>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+
+```cpp
+inputPress.up
+inputPress.down
+inputPress.left
+inputPress.right
+inputPress.buttonA
+inputPress.buttonB
+inputPress.buttonC
+inputPress.buttonX
+inputPress.buttonY
+inputPress.buttonZ
+inputPress.buttonL
+inputPress.buttonR
+inputPress.start
+inputPress.select
+```
+
+</td>
+<td>
+
+True if the corresponding button/key was pressed on this frame <br>
+Same note as above
+
+</td>
+</tr>
+</table>
+
+### CheckTouchRect(int x1, int y1, int x2, int y2)
+
+- Checks if a touch input was detected between the inputted coordinates and sets `CheckResult` accordingly
+  - Based on screen position
+
+
+
+## Math
+
+### Sin(int store, int angle)
+### Cos(int store, int angle)
+
+- Gets the value from the sin/cos512 lookup table based on `angle` and sets it in `store`
+
+### Sin256(int store, int angle)
+### Cos256(int store, int angle)
+
+- Gets the value from the sin/cos256 lookup table based on `angle` and sets it in `store`
+
+### ATan2(int store, int x, int y)
+
+- Performs an arctan operation using `x` and `y` and stores the result in `store`
+
+### GetBit(var store, int value, int pos)
+
+- Gets bit at index `pos` from `value` and stores it in `store`
+
+### SetBit(int value, int pos, int set)
+
+- Sets bit at index `pos` to `set` and updates `value` accordingly
+
+### Rand(var store, int max)
+
+- Gets a random value from 0 to `max` and stores it in `store`
+
+### Not(var value)
+
+- Performs a NOT operation on `value` and updates it
+  - (value = ~value)
+
+### Abs(var value)
+
+- Sets `value` to the absolute version of it
+
+### Interpolate(var store, int x, int y, int percent)
+### InterpolateXY(var storeX, var storeY, int aX, int aY, int bX, int bY, int percent)
+
+- Linearly interpolates (LERPs) `x` and `y` by `percent` and stores the result in `store`
+  - `percent` is `0` through `255`.
+- InterpolateXY does 2 at once for points (`aX`, `aY`) and (`bX`, `bY`)
+
+
+## 3D
+
+Although the Retro Engine is primarily a 2d-based engine, it also has a robust 3d system. Although this system doesn't allow for custom model loading, it still allows for a great deal of things to be done.
+
+### MAT_WORLD | MAT_VIEW | MAT_TEMP
+
+- RSDKv4 only allow use of 3 matrices: world, view & temp.
+  - Passing these should only be done to parameters of type mat.
+  - Matrix values are shifted 8 bits, so 0x100 (starting vals) is 1.0
+
+### scene3D.vertexCount
+### scene3D.faceCount
+
+- Amount of active faces/vertices in each buffer respectively
+  - Max of 1024 faces and 4096 vertices
+
+### scene3D.projectionX
+### scene3D.projectionY
+
+- The width (X) and height (Y) of the 3DScene draw buffer.
+  - These values determine what base resolution to use for drawing functions
+
+
+### scene3D.fogColor
+### scene3D.fogStrength
+
+- The colour of the fog in RGB format and the strength of the fog (0-255)
+  - Used with FADE_FADED flag
+
+### faceBuffer[index].a | faceBuffer[index].b
+### faceBuffer[index].c | faceBuffer[index].d
+
+- The vertex indices to use to control this face’s drawing
+
+### FACE_TEXTURED_3D | FACE_TEXTURED_2D
+### FACE_COLOURED_3D | FACE_COLOURED_2D
+### FACE_FADED | FACE_TEXTURED_C
+### FADE_TEXTURED_D | FACE_SPRITE3D
+
+- The different face drawing flags that can be used with `faceBuffer.flag`
+
+### faceBuffer[index].flag
+
+- The active drawing flag for this face
+
+### faceBuffer[index].color
+
+- The colour to draw the face when drawing with `FACE_COLOURED_2D` or `FACE_COLOURED_3D` flags
+
+### vertexBuffer[index].x | vertexBuffer[index].y
+### vertexBuffer[index].z | vertexBuffer[index].u
+### vertexBuffer[index].v
+
+- The vertex coordinates for the specified vertex
+
+### SetIdentityMatrix(mat matrix)
+
+- Sets the matrix of `matrix` to the identity state
+
+### MatrixMultiply(mat matrixA, mat matrixB)
+
+- Multiplies `matrixA` by `matrixB` and stores the result in `matrixA`
+
+### MatrixTranslateXYZ(mat matrix, int x, int y, int z)
+
+- Translates `matrix` to `x`, `y`, `z`, all shifted 8 bits (0x100 = 1.0)
+
+### MatrixScaleXYZ(int matrix, int x, int y, int z)
+
+- Scales `matrix` by `x`, `y`, `z`, all shifted 8 bits (0x100 = 1.0)
+
+### MatrixRotateX(mat matrix, int angle)
+### MatrixRotateY(mat matrix, int angle)
+### MatrixRotateZ(mat matrix, int angle)
+### MatrixRotateXYZ(mat matrix, int x, int y, int z)
+
+- Rotates `matrix` to `angle` on the specified axis, or all if using `MatrixRotateXYZ`
+  - Angles are 512-based, similar to sin/cos
+
+### MatrixInverse(int matrix)
+
+- Performs an inversion on the values of `matrix`
+
+### TransformVertices(mat matrix, int startIndex, int endIndex)
+
+- Transforms all vertices from `startIndex` to `endIndex` using `matrix`
+
+### Draw3DScene()
+
+- Draws the active 3DScene data to the screen
+
 
 ## Menus
 
@@ -1024,22 +1515,509 @@ The engine has several variables of its own, mostly to control game flow and oth
 
 Things that don't really fit into any other category but are still nonetheless very important.
 
-Note: Do this last so that you know what to put and and to leave out
+### temp0 ... temp7
 
-| Function | Description
-|-|-
-| `temp0`<br>`temp1`<br>`temp2`<br>`...`<br>`temp6`<br>`temp7` | Temporary values used to store things operations
-| `arrayPos0`<br>`arrayPos1`<br>`...`<br>`arrayPos5`<br>`arrayPos6`<br>`arrayPos7` | Variables used for storing indexes to be used with arrays
-| `checkResult` | A value that some functions set as the resulting value<br>Can be used with all sorts of arithmetic
-| `TypeName[name]` | Use this to get the ID of an Object based on its name<br>EX: `Player Object` has an ID of 1 in Sonic 1, so using `TypeName[Player Object]` would be the same as using `1`
-| `PlayerName[name]` | Use this to get the ID of a Player based on its name<br>EX: `SONIC` has an ID of 0 in Sonic 1, so using `PlayerName[SONIC]` would be the same as using `0`
-| `AchievementName[name]` | Use this to get the ID of an Achievement based on its name<br>EX: `Ring King` has an ID of 4 in Sonic 1, so using AchievementName[Ring King] would be the same as using 4
-| `Print(message, bool isInt, bool addNewLine)` | Prints a message to the console & the log. If `isInt` is set then `message`will be treated as an int,<br>otherwise it will be treated as a string. If ` addNewLine` is set a `\n` character<br>will be added to the end of the message when printed.
-| `ReadSaveRAM()` | Reads the contents of the save file and stores it into `SaveRAM`
-| `WriteSaveRAM()` | Writes the contents of `SaveRAM` to the save file
-| `saveRAM[index]` | An array of data capable set with `ReadSaveRAM()` and saved with `WriteSaveRAM()`
-| `music.volume` | Current master volume for music
-| `music.volume` | Current master volume for music
-| `music.volume` | Current master volume for music
-| `music.volume` | Current master volume for music
+- Temporary values used to store things operations
+
+### arrayPos0 ... arrayPos7
+
+- Variables used for storing indexes to be used with arrays
+
+### Print(message, bool isInt, bool addNewLine)
+
+- Prints a message to the console & the log
+  - If `isInt` is set then `message` will be treated as an int, otherwise it will be treated as a string.
+  - If ` addNewLine` is set a `\n` character will be added to the end of the message when printed.
+
+
+### `ReadSaveRAM()`
+
+- Reads the contents of the save file and stores it into `SaveRAM`
+
+### WriteSaveRAM()`
+
+- Writes the contents of `SaveRAM` to the save file
+
+### saveRAM[index]`
+
+- An array of data capable set with `ReadSaveRAM()` and saved with `WriteSaveRAM()`
+
+
+### CallNativeFunction(int functionID)
+### CallNativeFunction2(int functionID, int param1, int param2)
+### CallNativeFunction4(int functionID, int param1, int param2, int param3, int param4)
+
+- Calls the native engine function with the ID of `callbackFuncID` using no params, 2 params, or 4 params respectively.
+  - Adding a global variable with a name that matches any of the valid function names will result in its value being set to the function id internally
+    - EX: A global variable with the name “SetAchievement” will have its value set to the function ID of the “SetAchievement” function
+  - Valid function names are shown below.
+
+Native functions present are as follows:
+
+<table>
+<tr>
+<td> Function </td> <td> Description </td>
+</tr>
+
+<tr>
+<td>
+
+```cpp
+SetAchievement(int id, int status)
+```
+
+</td>
+<td>
+
+Sets an achievement’s status to Status. Status 100 is achieved, anything else is unachieved. <br>
+Recomended to use `AchievementName[]` to get achievement IDs.
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+Connect2PVS(int gameLength, int itemMode)
+```
+
+</td>
+<td>
+
+Initializes a 2P VS session <br>
+`gameLength` and `itemMode` are how many matches there will be and what type of item boxes to use, respectively
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+Disconnect2PVS()
+```
+
+</td>
+<td>
+
+Ends the currently active 2P VS session
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+SendEntity(int entityID, int unused)
+```
+
+</td>
+<td>
+
+Sends the entity in slot `entityID` to the other player in the VS session.
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+SendValue(int value, int unused)
+```
+
+</td>
+<td>
+
+Sends `value` to the other player in the VS session
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+ReceiveEntity(int entityID, bool incrementSlot)
+```
+
+</td>
+<td>
+
+Receives (and loads) the next entity in the stack from the other player. <br>
+If `incrementSlot` is true then the entity is removed from the stack.
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+ReceiveValue(int value, bool incrementSlot)
+```
+
+</td>
+<td>
+
+Receives the next value in the stack from the other player. <br>
+If incrementSlot is true then the value is removed from the stack.
+
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+TransmitGlobal(int value, string name)
+```
+
+</td>
+<td>
+
+Sends a global value to the other player in the VS session. <br>
+In most cases Value should be the global variable and name should be the name of the variable.<br>
+The other player does not have to manually receive this value as it will be set automatically based on the name.
+
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+ShowPromoPopup(int id, string promoName)
+```
+
+</td>
+<td>
+
+Attempts to display a promotional popup. <br>
+__Note__: This function does nothing in the decompilation version, as it has no advertisements.
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+HapticEffect(int id, int unknown1, int unknown2, int unknown3)
+```
+
+</td>
+<td>
+
+Plays a haptic effect on the controller/mobile device. <br>
+The parameters of this function are unknown and therefore this does nothing in the decompilation version.
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+SetNetworkGameName(int unused, string name)
+```
+
+</td>
+<td>
+
+Sets the game name of the network to `name`.
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+ExitGame()
+```
+
+</td>
+<td>
+
+Simply exits the game
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+OpenModMenu()
+```
+
+</td>
+<td>
+
+Opens the dev-menu based mod menu
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+AddAchievement(int unused, string name)
+```
+
+</td>
+<td>
+
+Adds a new achievement with the name `name`.
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+SetAchievementDescription(int id, string description)
+
+```
+
+</td>
+<td>
+
+Sets the description of the achievement with id, to description <br>
+Use `AchievementName[]` to get achievement IDs
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+ClearAchievements()
+```
+
+</td>
+<td>
+
+Clears all loaded achievements
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+GetAchievementCount()
+```
+
+</td>
+<td>
+
+Gets the amount of loaded achievements and stores the value in `checkResult`
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+GetAchievement(int id, int unused)
+```
+
+</td>
+<td>
+
+Gets the status of achievement id and stores the value in `checkResult` <br>
+Use `AchievementName[]` to get achievement IDs
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+GetAchievementName(int id, int textMenu)
+```
+
+</td>
+<td>
+
+Gets the name of the achievement `id` and adds it as a new row to `textMenu` <br>
+Use `AchievementName[]` to get achievement IDs
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+GetAchievementDescription(int id, int textMenu)
+```
+
+</td>
+<td>
+
+Gets the description of the achievement `id` and adds it as a new row to `textMenu` <br>
+Use `AchievementName[]` to get achievement IDs
+
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+SetScreenWidth(int width, int unused)
+```
+
+</td>
+<td>
+
+Sets the internal screen width of the game to be `width`
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+SetWindowScale(int scale, int unused)
+```
+
+</td>
+<td>
+
+Sets the scale of the window size to `scale` <br>
+Any value below 1 is invalid and will break the window
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+SetWindowFullScreen(bool fullscreen, int unused)
+```
+
+</td>
+<td>
+
+Sets the window to fullscreen or windowed, depending on the value of `fullscreen`
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+GetModCount()
+```
+
+</td>
+<td>
+
+Gets the amount of loaded mods (not active) and stores the value in `checkResult`
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+GetModName(int textMenu, bool highlight, int id, int unused)
+```
+
+</td>
+<td>
+
+Gets the name of the mod `id` and adds it as a new row to `textMenu` <br>
+If `highlight` is set, the row will be highlighted
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+GetModDescription(int textMenu, bool highlight, int id, int unused)
+```
+
+</td>
+<td>
+
+Gets the description of the mod `id` and adds it as a new row to `textMenu` <br>
+If `highlight` is set, the row will be highlighted
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+GetModAuthor(int textMenu, bool highlight, int id, int unused)
+```
+
+</td>
+<td>
+
+Gets the author of the mod `id` and adds it as a new row to `textMenu` <br>
+If highlight is set, the row will be highlighted
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+GetModVersion(int textMenu, bool highlight, int id, int unused)
+```
+
+</td>
+<td>
+
+Gets the version of the mod `id` and adds it as a new row to `textMenu` <br>
+If `highlight` is set, the row will be highlighted
+
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+GetModActive(int id, int unused)
+```
+
+</td>
+<td>
+
+Gets the active flag of mod `id` and stores the value in `checkResult`
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+SetModActive(int id, bool active)
+```
+
+</td>
+<td>
+
+Sets the active flag of mod `id` to `active` <br>
+(`0`/`false` or `1`/`true`)
+
+</td>
+
+<tr>
+<td>
+
+```cpp
+RefreshEngine()
+```
+
+</td>
+<td>
+
+Reloads the engine. <br>
+Must be called in order for any mod active related changes to take effect
+
+</td>
+
+</table>
+
+
 
