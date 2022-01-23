@@ -1528,15 +1528,15 @@ Things that don't really fit into any other category but are still nonetheless v
   - If ` addNewLine` is set a `\n` character will be added to the end of the message when printed.
 
 
-### `ReadSaveRAM()`
+### ReadSaveRAM()
 
 - Reads the contents of the save file and stores it into `SaveRAM`
 
-### WriteSaveRAM()`
+### WriteSaveRAM()
 
 - Writes the contents of `SaveRAM` to the save file
 
-### saveRAM[index]`
+### saveRAM[index]
 
 - An array of data capable set with `ReadSaveRAM()` and saved with `WriteSaveRAM()`
 
