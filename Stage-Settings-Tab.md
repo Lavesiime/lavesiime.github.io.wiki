@@ -1,0 +1,1 @@
+The "Settings" tab of SonLVL can be used to edit general stage properties 
