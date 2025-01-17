@@ -1,6 +1,6 @@
 The "Objects" tab in SonLVL-RSDK allows you to change the placements and properties of objects within the level.
 
-![image](https://github.com/user-attachments/assets/6356484e-a29b-4f02-a5f1-ca6f0c1dbbef)
+![image](https://github.com/user-attachments/assets/3250b509-1618-492b-bca5-0dc877104cec)
 
 ### Placing Objects
 
