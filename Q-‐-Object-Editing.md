@@ -1,4 +1,58 @@
-One of SonLVL-RSDK's 
+One of SonLVL-RSDK's core features is its object editing system, used to manage things from rings to monitors to enemies and more. Paired with proper object definitions, objects can be placed, edited, and previewed with useful visualiations and indicators that reflect their in-game behvaiour.
 
-> **Warning**: If
+This guide covers object editing in SonLVL-RSDK, from placing objects and editing their properties in the **Objects Tab**, to adding completely new object types through the **Settings Tab**.
 
+> [!WARNING]
+> If objects are displayed as question marks (`?`) in the editor, it means their definitions aren't loading correctly. Make sure that you have set up SonLVL-RSDK properly, and that the `SonLVLObjDefs` folder is in the correct place.<br>
+> [View the setup guide](https://lavesiime.github.io/guides/sonlvl/install/) for full instructions.
+
+> **Example Level Info**  
+> **Game:** *Sonic 1*  
+> **Stage:** *Green Hill Zone Act 1*
+
+(some stuff)
+
+### Objects Tab Overview
+
+Give a pic of the Objects Tab, annotate and highlight every button/window, would a keybind list go here?
+
+### Placing and Selecting Objects
+
+Describe the several ways to place objects
+- Drag from the object palette
+- Double click to bring up Add Object Menu
+- Right click -> Add Object
+- Right click -> Add Group of Objects (use a gif to show off these last two)
+
+### Modifying Objects
+
+Selecting objects goes here. Ways to select them:
+- Left click on them
+- Start dragging on an empty area and move around the mouse to select several
+- Alternatively, select one and hold CTRL to click and select more
+
+Editing objects:
+- Discuss the Properties Sidebar
+- Copy/cutting/pasting objects
+
+Deleting objects also goes here. To delete them:
+- Select them, and either right click and hit `Delete`, or press the Delete key
+
+### Adding New Object Types
+
+Before an object can be placed into a level, it first must be added to that level’s object list. This section goes over how to do that, using the **Settings tab**.
+
+In order to add a new object type into your level (for example, adding Labyrinth Zone's Goggles into Green Hill), first go to the **Settings tab**. From there, use the Add button underneath the Object List in order to add your new object type into the stage. You
+
+### Tips & Tricks
+
+- Don't forget that SonLVL-RSDK supports undoing (and redoing) changes, so if you accidentally misplace an object or delete something you shouldn't have, don't worry! Just press CTRL+Z, and the level will go back to how it was before!
+  - However, do note that in levels with large amounts of complex objects, undo may take a moment sometimes, apologies!-
+- Tell the user to save frequently?
+- Discuss the "Play" button in the editor, and how it will open the game straight to the current stage (instead of the title screen/save menu/etc) if the user has their game configured correctly
+- Hm.. I guess I'll think of other things to write here as I continue writing this page?
+
+### Related Pages
+
+- **Layer Editing** (link to page) - Learn how to modify the chunk layouts of levels in the Foreground and Background tabs.
+- **Object Definitions** (link to page) - Learn how to write new object definitions, in order to make your custom objects display correctly in SonLVL-RSDK!
