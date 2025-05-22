@@ -46,11 +46,22 @@ In order to add a new object type into your level (for example, adding Labyrinth
 
 ### Tips & Tricks
 
-- Don't forget that SonLVL-RSDK supports undoing (and redoing) changes, so if you accidentally misplace an object or delete something you shouldn't have, don't worry! Just press CTRL+Z, and the level will go back to how it was before!
-  - However, do note that in levels with large amounts of complex objects, undo may take a moment sometimes, apologies!-
+
+
+- Don't forget that SonLVL-RSDK supports undoing (and redoing) changes, so if you accidentally misplace an object or delete something you shouldn't have, don't worry! Just press Edit>Undo (`CTRL`+`Z`), and the level will go back to how it was before!
+  - However, do note that in levels with large amounts of complex objects, undo may take a moment sometimes.. apologies!-
+- When editing stages, pressing the `Play...` button under the `File` menu (or just pressing the `F5` key) will start the game directly to the stage currently opened in SonLVL-RSDK, as opposed to the Title Screen or Save Select menu. Use this frequently to get a feel for how your level plays!
+- If you find yourself frequently switching between the Objects and Foreground tabs when editing the level, don't forget that you can use 
 - Tell the user to save frequently?
-- Discuss the "Play" button in the editor, and how it will open the game straight to the current stage (instead of the title screen/save menu/etc) if the user has their game configured correctly
 - Hm.. I guess I'll think of other things to write here as I continue writing this page?
+- Useful keybord shortcuts:
+  - Collision view:
+    - **Q**: Disable collision view
+    - **W**: View collision for Path A
+    - **E**: View collision for Path B
+    - **R**: Toggle collision angle view
+  - **T**: Toggle objects above/below high plane.
+  - Y/U tile stuff
 
 ### Related Pages
 
