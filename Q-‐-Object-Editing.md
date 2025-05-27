@@ -6,9 +6,9 @@ This guide covers object editing in SonLVL-RSDK, from placing objects and editin
 > If objects are displayed as question marks (`?`) in the editor, it means their definitions aren't loading correctly. Make sure that you have set up SonLVL-RSDK properly, and that the `SonLVLObjDefs` folder is in the correct place.<br>
 > [View the setup guide](https://lavesiime.github.io/guides/sonlvl/install/) for full instructions.
 
-> **Example Level Info**  
-> **Game:** *Sonic 1*  
-> **Stage:** *Green Hill Zone Act 1*
+**Example Level Info**  
+**Game:** *Sonic 1*  
+**Stage:** *Green Hill Zone Act 1*
 
 (some stuff)
 
