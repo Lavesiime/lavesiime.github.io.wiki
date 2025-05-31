@@ -99,12 +99,27 @@ SonLVL-RSDK supports copying, pasting, and cutting objects across a scene. To co
 > [!TIP]
 > As with standard programs, the keyboard shortcuts _CTRL+C_, _CTRL+V_, and _CTRL+X_ work for copying, pasting, and cutting objects, respectively.
 
+![SonLVL-RSDK_Ynbd4QIbsg](https://github.com/user-attachments/assets/f578d88b-43a2-4965-8008-484932bc0642)
+
 > [!TIP]
 > SonLVL-RSDK supports copy pasting entities different windows, ie you can copy a ring formation from Sonic 2's Hidden Palace Zone into Sonic 1's Marble Zone by having two separate SonLVL-RSDK windows open. However, note that object types may be incorrect and need to be manually fixed, ie in Sonic CD Rings have a type of _8_ while in Sonic 2 they have a type of _10_.
+> <details>
+> <summary>Demonstration</summary>
+> <br>
+> <p align="center">
+> <img src="https://github.com/user-attachments/assets/fc4a8ff8-9d5f-471a-9ef5-4ad1bf6fe9e9" alt="A gif demonstrating copying some Rings and a Monitor from Sonic 2's Hill Top Zone into Sonic 1's Green Hill Zone." />
+> <sup>Copying some objects from Sonic 2's Hill Top Zone into Sonic 1's Green Hill. They don't really fit the layout, though..<br></sup>
+> </p>
+> </details>
 
 ### Deleting Objects
 
 In order to delete an object, simply right click it and click on `Delete`. Alternatively, the `Delete` key can also be pressed to delete all currently selected objects.
+
+<p align="center">
+	<img src="https://github.com/user-attachments/assets/b7bfb7ae-59d9-43a9-8d42-97f2d8d123aa" alt="A gif demonstrating various objects from a section in Green Hill Zone." />
+	<sup>Don't think this really needs a demo, but.. doesn't hurt, right?<br></sup>
+</p>
 
 ### Adding New Object Types
 
@@ -112,14 +127,16 @@ Before an object can be placed into a level, it first must be added to that leve
 
 In order to add a new object type into your level (for example, adding Labyrinth Zone's Goggles into Green Hill), first go to the **Settings tab**. From there, use the Add button underneath the Object List in order to add your new object type into the stage. You
 
-### Tips & Tricks
+### Objects Toolbar
+
+The Objects Toolbar is located at the top of the Objects Tab. Alongside the previously mentioned Grid features, it also holds some extra useful buttons.
+
+### Extra Tips
 
 - Don't forget that SonLVL-RSDK supports undoing (and redoing) changes, so if you accidentally misplace an object or delete something you didn't want to, don't worry! Just press Edit>Undo (`CTRL`+`Z`), and the level will go right back to how it was before!
   - However, do note that in levels with large amounts of complex objects, undo may take a moment sometimes.. apologies!-
 - When editing stages, pressing the `Play...` button under the `File` menu (or just pressing the `F5` key) will start the game directly to the stage currently opened in SonLVL-RSDK, as opposed to the Title Screen or Save Select menu. Use this frequently to get a feel for how your level plays!
 - If you find yourself frequently switching between the Objects and Foreground tabs when editing the level, don't forget that you can use 
-- Tell the user to save frequently?
-- Hm.. I guess I'll think of other things to write here as I continue writing this page?
 - Useful keybord shortcuts:
   - Collision view:
     - **Q**: Disable collision view
