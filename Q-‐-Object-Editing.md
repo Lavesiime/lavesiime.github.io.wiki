@@ -18,19 +18,12 @@ Give a pic of the Objects Tab, annotate and highlight every button/window, would
 
 ### Placing Objects
 
-<!--
-Overview/Plan: Describe the several ways to place objects
-- Drag from the object palette
-- Double click to bring up Add Object Menu
-- Right click -> Add Object
-- Right click -> Add Group of Objects (use a gif to show off these last two)
--->
-
 There are several ways to place objects into a level in SonLVL-RSDK. The easiest way to add an object to a level is to simply drag the object from the Object Palette into the level view. This will apply default properties to the object, if applicable. 
 
 <!-- gif goes here of dragging a few Rings into Green Hill Zone Act 1? -->
 ![SonLVL-RSDK_zdyVi8pOEy](https://github.com/user-attachments/assets/d28a1378-c618-47bb-94e2-5508cb88659d)
 
+---
 
 Additionally, there are more advanced options to spawn in objects through right clicking anywhere in the level view. Doing so will bring up the Object Context Menu. From here, the two main buttons of focus are the "Add Object..." and the "Add Group of Objects..." buttons. The former spawns a single object at the position clicked, while the latter button will spawn several, evenly spaced objects. Upon pressing either button, the Add Object form will appear, where you can select which object type to spawn in. Depending on the object selected, a set of presets will be presented on the right as well.
 
@@ -49,25 +42,53 @@ Additionally, it can be useful to note SonLVL-RSDK's grid feature. It can be use
 ![SonLVL-RSDK_hAKN2yDV47](https://github.com/user-attachments/assets/92aebed2-6f9d-4826-854a-4c301a2618b7)
 
 
-### Selecting and Modifying Objects
+### Modifying Objects
 
-<!--
-Overview/Plan: Selecting objects goes here - ways to select them:
-- Left click on them
-- Start dragging on an empty area and move around the mouse to select several
-- Alternatively, select one and hold CTRL to click and select more
--->
-
-In order to change the properties of objects, the objects must first be selected. Objects can be selected by simply clicking them on the editor. Holding the Control key while clicking on an object will allow selecting multiple objects, instead of resetting the current selection. Alternatively, multiple objects can also be selected by clicking the mouse in an empty area and holding the mouse down, dragging it around to select all objects within an area. To move objects, simply click on a selected object and drag it around by using the mouse.
+In order to modify objects, the objects must first be selected. Objects can be selected by simply clicking them on the editor. Holding the Control key while clicking on an object will allow selecting multiple objects, instead of resetting the current selection. Alternatively, multiple objects can also be selected by clicking the mouse in an empty area and holding the mouse down, dragging it around to select all objects within an area. To move objects, simply click on a selected object and drag it around by using the mouse.
 
 <!-- demo gif showing both selecting objects as well as object movement - select a Monitor, then use the square/drag select to select a handful of rings, and then move all of them together at once. -->
+![SonLVL-RSDK_knlm7MUj23](https://github.com/user-attachments/assets/e6cab883-73b4-4f52-ae58-fe7c98483baa)
 
-Editing objects:
-- Discuss the Properties Sidebar
-- Copy/cutting/pasting objects
+---
 
-Deleting objects also goes here. To delete them:
-- Select them, and either right click and hit `Delete`, or press the Delete key
+Along with moving them, objects may also have additional properties on the right that can be edited, like the contents of a Monitor or the direction of a Spring. These properties can be edited through the Object Properties panel on the right. Each object has a few fields that are always displayed, regardless of type:
+
+![image](https://github.com/user-attachments/assets/a7bed243-6450-4d3a-b5b8-a9e45c6ade32)
+
+- _(EntityPos)_ - Read only. The index number of this object in the stage. Ranges from 32 (the first object) to 1056 (the last object).
+  - Corresponds to `Object.EntityNo` (RSDKv3) or `object.entityPos` (RSDKv4) in the object's script.
+  - The `D` and `C` keys can be used to decrease or increase the EntityPos of all selected objects, respectively.
+- _(Name)_ - Read only. The name of the object.
+- _(Script)_ - Read only. The path of the object's script file, relative to the `Data/Scripts/` folder.
+- _Position_ - The position of the object, in pixels. Can be edited for manually entering position values, as opposed to dragging the object around.
+  - _X_ - The X component (or horizontal part) of the object's position.
+    - Corresponds to `Object.XPos` (RSDKv3) or `object.xpos` (RSDKv4) in the object's script.
+  - _Y_ - The Y component (or vertical part) of the object's position.
+    - Corresponds to `Object.YPos` (RSDKv3) or `object.ypos` (RSDKv4) in the object's script.
+  - The numpad can be used to move all selected objects in the direction of the key pressed by the current grid size (ie pressing 8 moves the objects upwards, 6 moves objects to the right, 1 moves objects down and to the left, etc).
+- _PropertyValue_ - A general-use number. It's usage varies on a per-object basis.
+  - Corresponds to `Object.PropertyValue` (RSDKv3) or `object.propertyValue` (RSDKv4) in the object's script.
+  - With proper Object Definitions installed, editing an object's Property Value should never be required, as all properties will instead be separately listed and properly named. As such, this field is best used when editing objects without Object Definitions (such as custom objects without proper definitions).
+  - The `S` and `X` keys can be used to decrease or increase the Property Value of all selected objects, respectively.
+- _Type_ - The numerical type of the object. Clicking on the dropdown will present a menu featuring all object types in the level that you can switch this object to.
+  - Corresponds to `Object.Type` (RSDKv3) or `object.type` (RSDKv4) in the object's script.
+  - The `A` and `Z` keys can be used to decrease or increase the Type of all selected objects, respectively.
+
+Additionally, in RSDKv4 levels, there are a set of extra properties that can be edited, under the `Advanced Properties` dropdown. However, note that the vast majority of objects in Sonic 1 and 2 aren't programmed to make use of these values, ie editing the `Direction` property of the Player Object won't make Sonic start the level facing left, nor will changing a Motobug's `Scale` make it appear giant in the level. Once again, if an object _does_ use these advanced properties, then they will be shown alongside normal properties with proper Object Definitions installed.
+
+Beyond these basic universal properties, many objects also have unique properties to themselves. From the contents of a Monitor, to the length of a Bridge, to the behaviour of a Splats badnik, there are many different types of properties that different objects can have. Provided proper Object Definitions are installed, each of these unique properties will be displayed alongside the normal properties in the Object Properties panel. Objects may have any number of these values, from Monitors only having one to Plane Switches having 7. It's worth noting the Description field at the bottom of the Object Properties Panel, which provides a description of the currently highlighted value. For extra, object-specific properties, it may be worth reading this field for explanations of what each of the object's special fields does.
+
+To edit these properties, simply select an object and change its values through the Object Properties Panel. For named lists, double clicking the value name will quickly cycle to the next value, without needing to open or scroll through the drop down.
+
+![SonLVL-RSDK_uIYjED6hfX](https://github.com/user-attachments/assets/fdce1ba6-2037-4de9-8a3d-9f1422deecb1)
+
+### Cutting, Copying, and Pasting
+
+SonLVL supports copying/pasting objects (no way...)
+
+### Deleting Objects
+
+In order to delete an object, simply right click it and click on `Delete`. Alternatively, the `Delete` key can also be pressed to delete all currently selected objects.
 
 ### Adding New Object Types
 
