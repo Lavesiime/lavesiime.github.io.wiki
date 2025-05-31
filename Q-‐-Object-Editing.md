@@ -121,15 +121,21 @@ In order to delete an object, simply right click it and click on `Delete`. Alter
 	<sup>Don't think this really needs a demo, but.. doesn't hurt, right?<br></sup>
 </p>
 
+### Objects Toolbar
+
+The Objects Toolbar is located at the top of the Objects Tab. Alongside the previously mentioned Grid features, it also holds some extra useful buttons.
+
+---
+
+Located above the Objects Toolbar, inside the general _Edit_ and _View_ menus, there are some extra features worth noting. 
+
+Talk about Edit>Go To... and Edit>Find... and `Objects above high plane` (tbh i feel like that last one should come sooner but i don't know where to put it..)
+
 ### Adding New Object Types
 
 Before an object can be placed into a level, it first must be added to that level’s object list. This section goes over how to do that, using the **Settings tab**.
 
 In order to add a new object type into your level (for example, adding Labyrinth Zone's Goggles into Green Hill), first go to the **Settings tab**. From there, use the Add button underneath the Object List in order to add your new object type into the stage. You
-
-### Objects Toolbar
-
-The Objects Toolbar is located at the top of the Objects Tab. Alongside the previously mentioned Grid features, it also holds some extra useful buttons.
 
 ### Extra Tips
 
