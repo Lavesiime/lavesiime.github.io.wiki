@@ -14,6 +14,10 @@ This guide covers object editing in SonLVL-RSDK, from placing objects and editin
 
 Give a pic of the Objects Tab, annotate and highlight every button/window, would a keybind list go here?
 
+### Navigating the Level
+
+oh yeah i totally should've talked about this sooner lol
+
 ### Placing Objects
 
 There are several ways to place objects into a level in SonLVL-RSDK. The easiest way to add an object to a level is to simply drag the object from the Object Palette into the level view. This will apply default properties to the object, if applicable. 
@@ -30,8 +34,10 @@ When spawning a group of objects through "Add Group of Objects...", once the obj
 > [!TIP]
 > In order to bring up the Add Object menu, you can also double click in the level view to open it immediately!
 
-<!-- gif goes here of spawning in a Sonic Monitor through the Right Click>Add Object menu, and then spawn in three evenly-spaced rings right after through Right Click>Add Group of Objects in the same gif-->
-![SonLVL-RSDK_C0k1uPg67F](https://github.com/user-attachments/assets/bb74b48d-ad6e-4b1d-a5ee-904aebfb5684)
+<p align="center">
+	<img src="https://github.com/user-attachments/assets/bb74b48d-ad6e-4b1d-a5ee-904aebfb5684" alt="A gif demonstrating usage of the Object Context Menu. First a 1UP Monitor is placed through the Add Objects form, and then a set of three evenly spaced Rings is placed through the Add Group of Objects feature." />
+	<sup>Just right click to bring up the menu, super handy for placing evenly-spaced Rings!<br></sup>
+</p>
 
 #### Object Grid
 
@@ -88,7 +94,13 @@ To edit these properties, simply select an object and change its values through 
 
 ### Cutting, Copying, and Pasting
 
-SonLVL supports copying/pasting objects (no way...)
+SonLVL-RSDK supports copying, pasting, and cutting objects across a scene. To copy objects, select some objects, right click them, and click on _Copy_ (or press CTRL+C after selecting your objects). From there, the objects can be pasted as many times as needed through right clicking the level view and pressing _Paste_ (or alternatively, simply press CTRL+V and drag the objects to their desired position). Cutting objects is similar to copying objects, except that it removes the selected objects from the level after they have been copied. In order to cut objects, select the desired objects, right click on them, and select _Cut_ (or once again, CTRL+X can work after selecting objects). Pasting them works the same for copied and cut objects.
+
+> [!TIP]
+> As with standard programs, the keyboard shortcuts _CTRL+C_, _CTRL+V_, and _CTRL+X_ work for copying, pasting, and cutting objects, respectively.
+
+> [!TIP]
+> SonLVL-RSDK supports copy pasting entities different windows, ie you can copy a ring formation from Sonic 2's Hidden Palace Zone into Sonic 1's Marble Zone by having two separate SonLVL-RSDK windows open. However, note that object types may be incorrect and need to be manually fixed, ie in Sonic CD Rings have a type of _8_ while in Sonic 2 they have a type of _10_.
 
 ### Deleting Objects
 
