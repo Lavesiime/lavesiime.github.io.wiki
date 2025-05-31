@@ -114,7 +114,7 @@ SonLVL-RSDK supports copying, pasting, and cutting objects across a scene. To co
 
 ### Deleting Objects
 
-In order to delete an object, simply right click it and click on `Delete`. Alternatively, the `Delete` key can also be pressed to delete all currently selected objects.
+In order to delete an object, simply right click it and click on `Delete`. This can also be done when multiple objects are selected. Alternatively, the `Delete` key can also be pressed to delete all currently selected objects.
 
 <p align="center">
 	<img src="https://github.com/user-attachments/assets/b7bfb7ae-59d9-43a9-8d42-97f2d8d123aa" alt="A gif demonstrating various objects from a section in Green Hill Zone." />
@@ -123,11 +123,11 @@ In order to delete an object, simply right click it and click on `Delete`. Alter
 
 ### Objects Toolbar
 
-The Objects Toolbar is located at the top of the Objects Tab. Alongside the previously mentioned Grid features, it also holds some extra useful buttons.
+The Objects Toolbar is located at the top of the Objects Tab. Alongside the previously mentioned Grid features, it also holds some extra useful buttons for object alignment.
 
 ---
 
-Located above the Objects Toolbar, inside the general _Edit_ and _View_ menus, there are some extra features worth noting. 
+Located above the Objects Toolbar, inside the general _Edit_ and _View_ menus at the top of the SonLVL-RSDK window, there are some extra features worth noting. 
 
 Talk about Edit>Go To... and Edit>Find... and `Objects above high plane` (tbh i feel like that last one should come sooner but i don't know where to put it..)
 
