@@ -10,8 +10,6 @@ This guide covers object editing in SonLVL-RSDK, from placing objects and editin
 **Game:** *Sonic 1*  
 **Stage:** *Green Hill Zone Act 1*
 
-(some stuff)
-
 ### Objects Tab Overview
 
 Give a pic of the Objects Tab, annotate and highlight every button/window, would a keybind list go here?
@@ -37,10 +35,13 @@ When spawning a group of objects through "Add Group of Objects...", once the obj
 
 #### Object Grid
 
-Additionally, it can be useful to note SonLVL-RSDK's grid feature. It can be used to help in aligning objects, from aligning them with each other to aligning them with chunk borders. The grid can be managed from the Object Toolstrip bar. The "Show Grid" option (`I` key) controls whether the grid is visible, while the "Snap Objects" (`K` key) button controls whether objects should be snapped to the grid when moving them, regardless of whether the grid is visible or not. The size of the grid is controlled by (to no surprise) the "Grid Size" setting, where it can be set to various powers of 2.
+Additionally, it can be useful to note SonLVL-RSDK's grid feature. It can be used to help in aligning objects, from aligning them with each other to aligning them with chunk borders. The grid can be managed from the Object Toolstrip bar. The "Show Grid" option controls whether the grid is visible, while the "Snap Objects" button controls whether objects should be snapped to the grid when moving them, regardless of whether the grid is visible or not. The size of the grid is controlled by (to no surprise) the "Grid Size" setting, where it can be set to various powers of 2.
+
+> [!TIP]
+> To quickly manage the grid, the `K` key can be used to toggle snapping objects, and the `I` key can be used to toggle grid visibility.
+> To change grid size, the number row can be used (2 sets it to 2px, 3 sets it to 4px, etc, and 1 and 0 reset grid size to 1px).
 
 ![SonLVL-RSDK_hAKN2yDV47](https://github.com/user-attachments/assets/92aebed2-6f9d-4826-854a-4c301a2618b7)
-
 
 ### Modifying Objects
 
@@ -74,7 +75,10 @@ Along with moving them, objects may also have additional properties on the right
   - Corresponds to `Object.Type` (RSDKv3) or `object.type` (RSDKv4) in the object's script.
   - The `A` and `Z` keys can be used to decrease or increase the Type of all selected objects, respectively.
 
-Additionally, in RSDKv4 levels, there are a set of extra properties that can be edited, under the `Advanced Properties` dropdown. However, note that the vast majority of objects in Sonic 1 and 2 aren't programmed to make use of these values, ie editing the `Direction` property of the Player Object won't make Sonic start the level facing left, nor will changing a Motobug's `Scale` make it appear giant in the level. Once again, if an object _does_ use these advanced properties, then they will be shown alongside normal properties with proper Object Definitions installed.
+Additionally, in RSDKv4 levels, there are a set of extra properties that can be edited, under the `Advanced Properties` dropdown. 
+
+> [!WARNING]
+> Note that the majority of objects in Sonic 1 and 2 are not programmed to make use of these values. For example, changing a Motobug's `Scale` won't make it appear giant in the level. If an object _does_ use these advanced properties, then they will be shown alongside normal properties with proper Object Definitions installed.
 
 Beyond these basic universal properties, many objects also have unique properties to themselves. From the contents of a Monitor, to the length of a Bridge, to the behaviour of a Splats badnik, there are many different types of properties that different objects can have. Provided proper Object Definitions are installed, each of these unique properties will be displayed alongside the normal properties in the Object Properties panel. Objects may have any number of these values, from Monitors only having one to Plane Switches having 7. It's worth noting the Description field at the bottom of the Object Properties Panel, which provides a description of the currently highlighted value. For extra, object-specific properties, it may be worth reading this field for explanations of what each of the object's special fields does.
 
