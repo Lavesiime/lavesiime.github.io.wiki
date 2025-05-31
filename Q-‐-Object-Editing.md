@@ -18,11 +18,26 @@ Give a pic of the Objects Tab, annotate and highlight every button/window, would
 
 ### Placing and Selecting Objects
 
-Describe the several ways to place objects
+<!--
+Overview/Plan: Describe the several ways to place objects
 - Drag from the object palette
 - Double click to bring up Add Object Menu
 - Right click -> Add Object
 - Right click -> Add Group of Objects (use a gif to show off these last two)
+-->
+
+There are several ways to place objects into a level in SonLVL-RSDK. The easiest way to add an object to a level is to simply drag the object from the Object Palette into the level view. This will apply default properties to the object, if applicable. 
+
+<!-- gif goes here of dragging a few Rings into Green Hill Zone Act 1? -->
+
+Additionally, there are more advanced options to spawn in objects through right clicking anywhere in the level view. Doing so will bring up the Object Context Menu. From here, the two main buttons of focus are the "Add Object..." and the "Add Group of Objects..." buttons. The former spawns a single object at the position clicked at, while the latter button will spawn several, evenly spaced objects. Upon pressing either button, the Add Object form will appear, where you can select which object type to spawn in. Depending on the object selected, a set of presets will be presented on the right as well.
+
+When spawning a group of objects through "Add Group of Objects...", once the object type is selected, then another form will appear, asking for how many objects to spawn and the spacing between them. The "Columns" value will control how sets of objects to spawn in the horizontal direction (or left to right), while the "X Distance" will control how many pixels should be between each of these columns. On the other hand, the "Rows" value will control how many sets of objects to spawn in the vertical direction (or upwards to downwards).
+
+> [!TIP]
+> In order to bring up the Add Object menu, you can also double click in the level view to open it immediately!
+
+<!-- gif goes here of spawning in a Sonic Monitor through the Right Click>Add Object menu, and then spawn in three evenly-spaced rings right after through Right Click>Add Group of Objects in the same gif-->
 
 ### Modifying Objects
 
