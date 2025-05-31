@@ -42,7 +42,7 @@ When spawning a group of objects through "Add Group of Objects...", once the obj
 <!-- gif goes here of spawning in a Sonic Monitor through the Right Click>Add Object menu, and then spawn in three evenly-spaced rings right after through Right Click>Add Group of Objects in the same gif-->
 ![SonLVL-RSDK_C0k1uPg67F](https://github.com/user-attachments/assets/bb74b48d-ad6e-4b1d-a5ee-904aebfb5684)
 
-#### Grid
+#### Object Grid
 
 Additionally, it can be useful to note SonLVL-RSDK's grid feature. It can be used to help in aligning objects, from aligning them with each other to aligning them with chunk borders. The grid can be managed from the Object Toolstrip bar. The "Show Grid" option (`I` key) controls whether the grid is visible, while the "Snap Objects" (`K` key) button controls whether objects should be snapped to the grid when moving them, regardless of whether the grid is visible or not. The size of the grid is controlled by (to no surprise) the "Grid Size" setting, where it can be set to various powers of 2.
 
