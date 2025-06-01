@@ -1,7 +1,5 @@
 One of SonLVL-RSDK's core features is its object editing system, used to manage things from rings to monitors to enemies and more. Paired with proper object definitions, objects can be placed, edited, and previewed with useful visualiations and indicators that reflect their in-game behvaiour.
 
-This guide covers object editing in SonLVL-RSDK, from placing objects and editing their properties in the **Objects Tab**, to adding completely new object types through the **Settings Tab**.
-
 > [!WARNING]
 > If objects are displayed as question marks (`?`) in the editor, it means their definitions aren't loading correctly. Make sure that you have set up SonLVL-RSDK properly, and that the `SonLVLObjDefs` folder is in the correct place.<br>
 > [View the setup guide](https://lavesiime.github.io/guides/sonlvl/install/) for full instructions.
@@ -12,11 +10,21 @@ This guide covers object editing in SonLVL-RSDK, from placing objects and editin
 
 ### Objects Tab Overview
 
-Give a pic of the Objects Tab, annotate and highlight every button/window, would a keybind list go here?
+![image](https://github.com/user-attachments/assets/ca836f5a-4238-417e-81f6-9530d51b7fd8)
+
+The Objects Tab is split into four main sections:
+- The Object Palette, which contains a list of all placable object types and is used to place new objects into the level.
+- The Object Toolbar, which contains useful buttons for aligning objects.
+- The Object Properties/Order Panel, which is used for editing the properties and order of objects.
+- And, of course, the main level view, which displays a view of the level.
 
 ### Navigating the Level
 
-oh yeah i totally should've talked about this sooner lol
+Level navigation in SonLVL-RSDK is fairly self-explanatory. There are many ways to move the camera:
+- Located underneath and to the right of the level view, there are scrollbars that can be used.
+- Alternatively, the scrollwheel can also be used. By default, the scrollwheel moves the camera horizontally, while holding the Shift key will make it move the camera vertically. Holding the Control key will speed up scrolling by three times.
+- The middle mouse button can be used to pan the camera.
+- Arrow keys (shift - 128px, ctrl - edge)
 
 ### Placing Objects
 
