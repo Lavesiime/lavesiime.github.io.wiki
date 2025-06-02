@@ -115,9 +115,16 @@ To edit these properties, simply select an object and change its values through 
 
 ![SonLVL-RSDK_uIYjED6hfX](https://github.com/user-attachments/assets/fdce1ba6-2037-4de9-8a3d-9f1422deecb1)
 
+It's worth noting that many objects throughout _Sonic 1_, _Sonic 2_, and _Sonic CD_ have helpful visualisations programmed in the editor. For example, despite all platforms in Green Hill Zone using the same sprite, the editor draws lines that demonstrate not only the direction of each platform, but their movement range as well. In addition, if applicable, object visualisations can change to reflect the object's current properties. For example, Swinging Platforms adjust their visualisation display to show the correct endpoints of its movement based on its current length.
+
+<p align="center">
+	<img src="https://github.com/user-attachments/assets/6b343b33-45bb-4e5b-a37b-1b6714ee1563" alt="A gif demonstrating placing various Platforms in Green Hill Zone, showcasing the various debug visualisations available for objects." />
+	<sup>Every platform might look the same, but the lines are here to help!-<br></sup>
+</p>
+
 ### Cutting, Copying, and Pasting
 
-SonLVL-RSDK supports copying, pasting, and cutting objects across a scene. To copy objects, select some objects, right click them, and click on _Copy_ (or press CTRL+C after selecting your objects). From there, the objects can be pasted as many times as needed through right clicking the level view and pressing _Paste_ (or alternatively, simply press CTRL+V and drag the objects to their desired position). Cutting objects is similar to copying objects, except that it removes the selected objects from the level after they have been copied. In order to cut objects, select the desired objects, right click on them, and select _Cut_ (or once again, CTRL+X can work after selecting objects). Pasting them works the same for copied and cut objects.
+SonLVL-RSDK supports copying, pasting, and cutting objects across a scene. To copy objects, select some objects, right click them, and click on _Copy_. From there, the objects can be pasted as many times as needed through right clicking the level view and pressing _Paste_. Cutting objects is similar to copying objects, except that it removes the selected objects from the level after they have been copied. In order to cut objects, select the desired objects, right click on them, and select _Cut_. Pasting them works the same for copied and cut objects.
 
 > [!TIP]
 > As with standard programs, the keyboard shortcuts _CTRL+C_, _CTRL+V_, and _CTRL+X_ work for copying, pasting, and cutting objects, respectively.
