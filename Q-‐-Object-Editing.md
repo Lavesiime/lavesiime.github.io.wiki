@@ -38,6 +38,9 @@ Move the camera in tile-sized (16-pixel) steps:
   - Hold **Shift** to move in larger, chunk-sized (128-pixel) steps.
   - Hold **Ctrl** to jump to the edge of the level in the pressed direction.
 
+> [!TIP]
+> Try each navigation method and use whichever one feels the best for you! They all accomplish the same thing, just in different ways!-
+
 ### Placing Objects
 
 There are several ways to place objects into a level in SonLVL-RSDK. The easiest way to add an object to a level is to simply drag the object from the Object Palette into the level view. This will apply default properties to the object, if applicable. 
