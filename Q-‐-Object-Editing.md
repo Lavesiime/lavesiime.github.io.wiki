@@ -20,11 +20,23 @@ The Objects Tab is split into four main sections:
 
 ### Navigating the Level
 
-Level navigation in SonLVL-RSDK is fairly self-explanatory. There are many ways to move the camera:
-- Located underneath and to the right of the level view, there are scrollbars that can be used.
-- Alternatively, the scrollwheel can also be used. By default, the scrollwheel moves the camera horizontally, while holding the Shift key will make it move the camera vertically. Holding the Control key will speed up scrolling by three times.
-- The middle mouse button can be used to pan the camera.
-- Arrow keys (shift - 128px, ctrl - edge)
+SonLVL-RSDK offers multiple ways to scroll around and explore the level. These methods are all consistent between the Objects, Foreground, and Background tabs:
+
+- **Scrollbars**<br>
+Located underneath and to the right of the level view, there are scrollbars that can be used.
+
+- **Mouse Scroll Wheel**<br>
+By default, scrolling moves the window horizontally.
+  - Hold **Shift** to scroll vertical, instead.
+  - Hold **Ctrl** to increase scroll speed.
+
+- **Middle Mouse Button**<br>
+Click and hold the middle mouse button (scroll wheel), then drag the mouse to pan around freely.
+
+- **Arrow Keys**<br>
+Move the camera in tile-sized (16-pixel) steps:
+  - Hold **Shift** to move in larger, chunk-sized (128-pixel) steps.
+  - Hold **Ctrl** to jump to the edge of the level in the pressed direction.
 
 ### Placing Objects
 
@@ -129,6 +141,7 @@ In order to delete an object, simply right click it and click on `Delete`. This 
 	<sup>Don't think this really needs a demo, but.. doesn't hurt, right?<br></sup>
 </p>
 
+<!--
 ### Objects Toolbar
 
 The Objects Toolbar is located at the top of the Objects Tab. Alongside the previously mentioned Grid features, it also holds some extra useful buttons for object alignment.
@@ -144,13 +157,15 @@ Talk about Edit>Go To... and Edit>Find... and `Objects above high plane` (tbh i 
 Before an object can be placed into a level, it first must be added to that level’s object list. This section goes over how to do that, using the **Settings tab**.
 
 In order to add a new object type into your level (for example, adding Labyrinth Zone's Goggles into Green Hill), first go to the **Settings tab**. From there, use the Add button underneath the Object List in order to add your new object type into the stage. You
+-->
 
 ### Extra Tips
 
 - Don't forget that SonLVL-RSDK supports undoing (and redoing) changes, so if you accidentally misplace an object or delete something you didn't want to, don't worry! Just press Edit>Undo (`CTRL`+`Z`), and the level will go right back to how it was before!
   - However, do note that in levels with large amounts of complex objects, undo may take a moment sometimes.. apologies!-
 - When editing stages, pressing the `Play...` button under the `File` menu (or just pressing the `F5` key) will start the game directly to the stage currently opened in SonLVL-RSDK, as opposed to the Title Screen or Save Select menu. Use this frequently to get a feel for how your level plays!
-- If you find yourself frequently switching between the Objects and Foreground tabs when editing the level, don't forget that you can use 
+
+<!--
 - Useful keybord shortcuts:
   - Collision view:
     - **Q**: Disable collision view
@@ -159,8 +174,9 @@ In order to add a new object type into your level (for example, adding Labyrinth
     - **R**: Toggle collision angle view
   - **T**: Toggle objects above/below high plane.
   - Y/U tile stuff
+-->
 
 ### Related Pages
 
-- **Layer Editing** (link to page) - Learn how to modify the chunk layouts of levels in the Foreground and Background tabs.
-- **Object Definitions** (link to page) - Learn how to write new object definitions, in order to make your custom objects display correctly in SonLVL-RSDK!
+- **Layer Editing** (imaginary link to page) - Learn how to modify the chunk layouts of levels in the Foreground and Background tabs.
+- **Object Definitions** (imaginary link to page) - Learn how to write new object definitions, for adding custom objects to the editor!
