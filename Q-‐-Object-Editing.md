@@ -167,12 +167,14 @@ By default, these buttons will align objects to Plane A collision. However, if t
 
 From here, the differing outcomes from the different buttons would be as follows:
 
+<!--
 | Button | Result |
 | -------- | ------- |
 | Align with Left Wall | ![image](https://github.com/user-attachments/assets/e173f3ae-4bde-4f82-a903-834c40349ff2) |
 | Align with Ground | ![image](https://github.com/user-attachments/assets/072c1b76-c5fe-452a-ada9-c8482684c5b6) |
 | Align with Right Wall | ![image](https://github.com/user-attachments/assets/e2205687-abc3-4123-8a11-2619bb2a0472) |
 | Align with Ceiling | ![image](https://github.com/user-attachments/assets/0ff25a18-bd29-469c-adae-75821ed72280) |
+-->
 
 | Align with Left Wall | Align with Ground | Align with Right Wall | Align with Ceiling |
 | -------- | ------- | ------- | ------- |
