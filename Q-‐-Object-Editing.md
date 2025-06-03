@@ -55,7 +55,7 @@ Additionally, there are more advanced options to spawn in objects through right 
 When spawning a group of objects through "Add Group of Objects...", once the object type is selected, then another form will appear, asking for how many objects to spawn and the spacing between them. The "Columns" value will control how sets of objects to spawn in the horizontal direction (or left to right), while the "X Distance" will control how many pixels should be between each of these columns. On the other hand, the "Rows" value will control how many sets of objects to spawn in the vertical direction (or upwards to downwards). After you set the values you want, pressing OK will spawn in the objects.
 
 > [!TIP]
-> In order to bring up the Add Object menu, you can also double click in the level view to open it immediately!
+> In order to bring up the Add Object menu, you can also double click in the level view to open it immediately! To quickly bring up the Add Group menu, just hold down the Shift key and do the same thing!-
 
 <p align="center">
 	<img src="https://github.com/user-attachments/assets/bb74b48d-ad6e-4b1d-a5ee-904aebfb5684" alt="A gif demonstrating usage of the Object Context Menu. First a 1UP Monitor is placed through the Add Objects form, and then a set of three evenly spaced Rings is placed through the Add Group of Objects feature." />
@@ -132,7 +132,7 @@ SonLVL-RSDK supports copying, pasting, and cutting objects across a scene. To co
 ![SonLVL-RSDK_Ynbd4QIbsg](https://github.com/user-attachments/assets/f578d88b-43a2-4965-8008-484932bc0642)
 
 > [!TIP]
-> SonLVL-RSDK supports copy pasting entities different windows, ie you can copy a ring formation from Sonic 2's Hidden Palace Zone into Sonic 1's Marble Zone by having two separate SonLVL-RSDK windows open. However, note that object types may be incorrect and need to be manually fixed, ie in Sonic CD Rings have a type of _8_ while in Sonic 2 they have a type of _10_.
+> SonLVL-RSDK supports copy pasting entities different windows, ie you can copy a ring formation from Sonic 2's Hidden Palace Zone into Sonic 1's Marble Zone by having two separate SonLVL-RSDK windows open. However, note that object types may be incorrect and need to be manually fixed, ie in Sonic CD Rings have a type of `8` while in Sonic 2 they have a type of `10`.
 > <details>
 > <summary>Demonstration</summary>
 > <br>
@@ -150,6 +150,49 @@ In order to delete an object, simply right click it and click on `Delete`. This 
 	<img src="https://github.com/user-attachments/assets/b7bfb7ae-59d9-43a9-8d42-97f2d8d123aa" alt="A gif demonstrating various objects from a section in Green Hill Zone." />
 	<sup>Don't think this really needs a demo, but.. doesn't hurt, right?<br></sup>
 </p>
+
+### Objects Toolbar
+
+The Objects Toolbar is located at the top of the Objects Tab. Alongside the previously mentioned Grid features, it also holds some extra useful buttons for object alignment.
+
+#### Collision Alignment
+
+The first four buttons are for aligning objects with level collision, for cases such as making sure a Motobug starts on solid ground or having a Grabber hang from the ceiling.
+
+![image](https://github.com/user-attachments/assets/1f127367-f335-4d94-95a3-48e02970e2ad)
+
+By default, these buttons will align objects to Plane A collision. However, if the collision viewer is enabled and set to Plane B (View>Collision>Plane B, or the `E` key), then the object will be aligned to Plane B collision, instead. The buttons are fairly self-explanatory, but here is a visual demonstration of what each button would do. Let's place a Ring in the center of a loop, like so:
+
+![image](https://github.com/user-attachments/assets/cc7ce5e5-0ebb-4b7d-a0d5-a6af046986f5)
+
+From here, the differing outcomes from the different buttons would be as follows:
+
+| Button | Result |
+| -------- | ------- |
+| Align with Left Wall | ![image](https://github.com/user-attachments/assets/e173f3ae-4bde-4f82-a903-834c40349ff2) |
+| Align with Ground | ![image](https://github.com/user-attachments/assets/072c1b76-c5fe-452a-ada9-c8482684c5b6) |
+| Align with Right Wall | ![image](https://github.com/user-attachments/assets/e2205687-abc3-4123-8a11-2619bb2a0472) |
+| Align with Ceiling | ![image](https://github.com/user-attachments/assets/0ff25a18-bd29-469c-adae-75821ed72280) |
+
+| Align with Left Wall | Align with Ground | Align with Right Wall | Align with Ceiling |
+| -------- | ------- | ------- | ------- |
+| ![image](https://github.com/user-attachments/assets/e173f3ae-4bde-4f82-a903-834c40349ff2) | ![image](https://github.com/user-attachments/assets/072c1b76-c5fe-452a-ada9-c8482684c5b6) | ![image](https://github.com/user-attachments/assets/e2205687-abc3-4123-8a11-2619bb2a0472) | ![image](https://github.com/user-attachments/assets/0ff25a18-bd29-469c-adae-75821ed72280) |
+
+If multiple objects are selected, each one will be moved individually, instead of moving all of them to the same position. For example, if you wanted to make a trail of rings that followed a slope, then you could use the Add Group of Objects feature to place a set of evenly-spaced rings, use the Align with Ground button to make them all follow the slope, and then use the numpad to make each Ring hover above the ground a little.
+
+![SonLVL-RSDK_vQQuCdSJ8y](https://github.com/user-attachments/assets/7b37f171-fb14-4446-b3bf-5dc0d8be2ee3)
+
+#### Object Alignment
+
+talk about the other buttons
+
+---
+
+Located above the Objects Toolbar, inside the general _Edit_ and _View_ menus at the top of the SonLVL-RSDK window, there are some extra features worth noting. Alongside the Undo and Redo buttons, there are also the Go To and Find menus.
+
+#### Go To...
+
+The Go To 
 
 <!--
 ### Objects Toolbar
