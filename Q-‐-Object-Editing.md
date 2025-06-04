@@ -194,7 +194,27 @@ Located above the Objects Toolbar, inside the general _Edit_ and _View_ menus at
 
 #### Go To...
 
-The Go To 
+The _Go To_ shortcut is located under the _Edit_ menu, and allows you to instantly move the camera to either a certain position, or to focus on a given Entity Pos. The shortcut for bringing up the menu is _CTRL+G_.
+
+#### Find...
+
+The _Find_ button is located under the _Edit_ menu, and allows you to search the entire stage for objects of a certain type. Once the form is closed with the _Find_ button, the camera will focus on the first found entity. The next found entity can be focused on with the _Find Next_ button, while the previous entity can be returned to with the _Find Previous_ shortcut.
+
+Alternatively, instead of searching for objects one-by-one, the _Select All_ button on the form can be selected in order to select all objects in the stage that meet the current criteria. Doing so will tell you how many objects have been found, as well.
+
+<p align="center">
+	<img src="https://github.com/user-attachments/assets/6c4b7044-b231-4655-a712-590efe699cb8" alt="A gif demonstrating the Select All feature. The Find form is opened, and set to search for Rings, revealing 165 Rings in Green Hill Zone 1. Each Ring is selected, and then promptly deleted." />
+	<sup>Ever felt like seeing how many Rings are in GHZ1 and then felt like deleting them all?<br></sup>
+</p>
+
+### Adding New Object Types
+
+In order to introduce new object types into the zone, whether they be objects from other zones or completely custom objects, the object type must be added to the stage's object list, first. This is done through the _Object List_ section located within the **Settings Tab**. Simply press the _Add_ button, and enter your object's script path and name. The _Browse..._ button can be used to select the object's script path from a list of all object scripts in the game instead of manually typing out the object's script path. However, do note that the object's name will still need to be entered manually - this name should match what the object is called in other zones, or else the object may not function properly. For custom objects, this is the object's `TypeName[]`. Once entered, you can return to the Objects tab, at which point the object will be at the bottom of the Object Palette and ready to be placed.
+
+<p align="center">
+	<img src="https://github.com/user-attachments/assets/2933676f-a7a1-4672-8ea0-7a09ec1ae92b" alt="A gif demonstrating adding new object types to stages. This example features adding Marble Zone's fireballs into Green Hill Zone." />
+	<sup>Adding Marble Zone's fireballs into Green Hill..<br></sup>
+</p>
 
 <!--
 ### Objects Toolbar
@@ -206,12 +226,6 @@ The Objects Toolbar is located at the top of the Objects Tab. Alongside the prev
 Located above the Objects Toolbar, inside the general _Edit_ and _View_ menus at the top of the SonLVL-RSDK window, there are some extra features worth noting. 
 
 Talk about Edit>Go To... and Edit>Find... and `Objects above high plane` (tbh i feel like that last one should come sooner but i don't know where to put it..)
-
-### Adding New Object Types
-
-Before an object can be placed into a level, it first must be added to that level’s object list. This section goes over how to do that, using the **Settings tab**.
-
-In order to add a new object type into your level (for example, adding Labyrinth Zone's Goggles into Green Hill), first go to the **Settings tab**. From there, use the Add button underneath the Object List in order to add your new object type into the stage. You
 -->
 
 ### Extra Tips
