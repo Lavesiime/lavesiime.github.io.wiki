@@ -225,17 +225,42 @@ Next to the _Edit_ menu, along the top bar of SonLVL-RSDK, the _View_ menu is lo
 
 By default, SonLVL-RSDK renders objects between "low" and "high" plane tiles, as evidenced by Rings and Monitors drawing behind certain trees in Green Hill Zone. However, in many cases, this may lead to objects being completely obscured by level terrain. If you wish to have objects rendered on top of _all_ level tiles, then checking this option will do just that. The keyboard shortcut for toggling this on-the-fly is simply _T_.
 
+| Objects below high plane (default) | Objects above high plane |
+| -------- | ------- |
+| <p align="center"> <img src="https://github.com/user-attachments/assets/63f3fb3a-df02-4079-8013-a111c896fe5a" alt="An image showing the default level view. It appears to just be a few trees with a line of Rings next to them." /> <br><sup>Just an unsuspecting line of Rings..<br></sup> </p> | <p align="center"> <img src="https://github.com/user-attachments/assets/6a0f5885-bdbe-4fc6-920e-0c50185ea8f7" alt="The same image as before, but with the Objects Above High Plane setting toggled on, revealing an Invincibility Monitor and Red Spring hiding in the trees." /> <br><sup>Oh! Turns out there's a Monitor and a Spring hiding in the trees, too!<br></sup> </p> |
+
 #### HUD
 
-Screen Pos
-Layer Size
-Object Count
+SonLVL-RSDK's HUD differs between every tab. In the Objects tab, it displays the screen's current position, the size of the foreground, and the number of objects in the current stage. The _HUD_ option in the _View_ menu can be used to toggle the HUD on and off. The keyboard shortcut to do this is simply _O_.
+
+![image](https://github.com/user-attachments/assets/3006a5f3-2998-4f84-9a4d-2d4906de8365)
+
 
 #### Background Colour...
 
 
 
 #### Grid Colour...
+
+#### Layers
+
+The _Layers_ menu can be used to toggle visibility of the high and low tile layers. This can be used to edit objects without having any of the foreground tiles visible at all, if desired. The following is a graph of all different possibilities, with the `Objects above high plane` option set to false:
+
+|  |High Layer Enabled|High Layer Disabled|
+| -------- | ------- | ------- |
+|**Low Layer Enabled**| ![image](https://github.com/user-attachments/assets/9746c722-1624-48c9-af89-8869044df568) | ![image](https://github.com/user-attachments/assets/7038944b-3093-4690-a727-9830f5909e50) |
+|**Low Layer Disabled**| ![image](https://github.com/user-attachments/assets/c934d295-fcf6-42e9-a960-7d73be09969f) | ![image](https://github.com/user-attachments/assets/fcab21cf-cf44-42b9-bfad-8be37e612827) |
+
+**Y**: Toggle low plane visibility
+**U**: Toggle high plane visibility
+
+#### Collision
+
+The _Collision_ menu can be used to preview the collision of the level, for both Plane A as well as Plane B.
+
+#### Zoom
+
+Self-explanatory, the _Zoom_ feature zooms in and out the level view
 
 -Objects above high plane
 -HUD
