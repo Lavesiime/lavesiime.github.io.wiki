@@ -251,7 +251,7 @@ The _Layers_ menu can be used to toggle visibility of the high and low tile laye
 |**Low Layer Enabled**| ![image](https://github.com/user-attachments/assets/9746c722-1624-48c9-af89-8869044df568) | ![image](https://github.com/user-attachments/assets/7038944b-3093-4690-a727-9830f5909e50) |
 |**Low Layer Disabled**| ![image](https://github.com/user-attachments/assets/c934d295-fcf6-42e9-a960-7d73be09969f) | ![image](https://github.com/user-attachments/assets/fcab21cf-cf44-42b9-bfad-8be37e612827) |
 
-**Y**: Toggle low plane visibility
+**Y**: Toggle low plane visibility<br>
 **U**: Toggle high plane visibility
 
 #### Collision
@@ -280,18 +280,6 @@ In order to introduce new object types into the zone, whether they be objects fr
 	<img src="https://github.com/user-attachments/assets/2933676f-a7a1-4672-8ea0-7a09ec1ae92b" alt="A gif demonstrating adding new object types to stages. This example features adding Marble Zone's fireballs into Green Hill Zone." />
 	<sup>Adding Marble Zone's fireballs into Green Hill..<br></sup>
 </p>
-
-<!--
-### Objects Toolbar
-
-The Objects Toolbar is located at the top of the Objects Tab. Alongside the previously mentioned Grid features, it also holds some extra useful buttons for object alignment.
-
----
-
-Located above the Objects Toolbar, inside the general _Edit_ and _View_ menus at the top of the SonLVL-RSDK window, there are some extra features worth noting. 
-
-Talk about Edit>Go To... and Edit>Find... and `Objects above high plane` (tbh i feel like that last one should come sooner but i don't know where to put it..)
--->
 
 ### Extra Tips
 
