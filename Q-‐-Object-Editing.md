@@ -107,9 +107,9 @@ Along with moving them, objects may also have additional properties on the right
 Additionally, in RSDKv4 levels, there are a set of extra properties that can be edited, under the `Advanced Properties` dropdown. 
 
 > [!WARNING]
-> Note that the majority of objects in Sonic 1 and 2 are not programmed to make use of these values. For example, changing a Motobug's `Scale` won't make it appear giant in the level. If an object _does_ use these advanced properties, then they will be shown alongside normal properties with proper Object Definitions installed.
+> Note that the majority of objects in Sonic 1 and 2 are not programmed to make use of these Advanced Properties. For example, changing a Motobug's `Scale` will not actually make it appear giant in the level. If an object _does_ use these advanced properties, then they will be shown alongside normal properties with proper Object Definitions installed.
 
-Beyond these basic universal properties, many objects also have unique properties to themselves. From the contents of a Monitor, to the length of a Bridge, to the behaviour of a Splats badnik, there are many different types of properties that different objects can have. Provided proper Object Definitions are installed, each of these unique properties will be displayed alongside the normal properties in the Object Properties panel. Objects may have any number of these values, from Monitors only having one to Plane Switches having 7. It's worth noting the Description field at the bottom of the Object Properties Panel, which provides a description of the currently highlighted value. For extra, object-specific properties, it may be worth reading this field for explanations of what each of the object's special fields does.
+Beyond these basic universal properties, many objects also have unique properties to themselves. From the contents of a Monitor to the length of a Bridge to the behaviour of a Splats badnik, there are many different types of properties that different objects can have. Provided proper Object Definitions are installed, each of these unique properties will be displayed alongside the normal properties in the Object Properties panel. Objects may have any number of these values, from Monitors only having one to Plane Switches having 7. It's worth noting the Description field at the bottom of the Object Properties Panel, which provides a description of the currently highlighted value. For extra, object-specific properties, it may be worth reading this field for explanations of what each of the object's special fields does.
 
 To edit these properties, simply select an object and change its values through the Object Properties Panel. For named lists, double clicking the value name will quickly cycle to the next value, without needing to open or scroll through the drop down.
 
@@ -134,11 +134,11 @@ SonLVL-RSDK supports copying, pasting, and cutting objects across a scene. To co
 > [!TIP]
 > SonLVL-RSDK supports copy pasting entities different windows, ie you can copy a ring formation from Sonic 2's Hidden Palace Zone into Sonic 1's Marble Zone by having two separate SonLVL-RSDK windows open. However, note that object types may be incorrect and need to be manually fixed, ie in Sonic CD Rings have a type of `8` while in Sonic 2 they have a type of `10`.
 > <details>
-> <summary>Demonstration</summary>
+> <summary>Demonstration...</summary>
 > <br>
 > <p align="center">
 > <img src="https://github.com/user-attachments/assets/fc4a8ff8-9d5f-471a-9ef5-4ad1bf6fe9e9" alt="A gif demonstrating copying some Rings and a Monitor from Sonic 2's Hill Top Zone into Sonic 1's Green Hill Zone." />
-> <sup>Copying some objects from Sonic 2's Hill Top Zone into Sonic 1's Green Hill. They don't really fit the layout, though..<br></sup>
+> <sup>Copying some objects from Sonic 2's Hill Top Zone into Sonic 1's Green Hill, just like that! They don't really fit the layout, though..<br></sup>
 > </p>
 > </details>
 
@@ -182,23 +182,33 @@ From here, the differing outcomes from the different buttons would be as follows
 
 If multiple objects are selected, each one will be moved individually, instead of moving all of them to the same position. For example, if you wanted to make a trail of rings that followed a slope, then you could use the Add Group of Objects feature to place a set of evenly-spaced rings, use the Align with Ground button to make them all follow the slope, and then use the numpad to make each Ring hover above the ground a little.
 
-![SonLVL-RSDK_vQQuCdSJ8y](https://github.com/user-attachments/assets/7b37f171-fb14-4446-b3bf-5dc0d8be2ee3)
+
+<p align="center">
+	<img src="https://github.com/user-attachments/assets/7b37f171-fb14-4446-b3bf-5dc0d8be2ee3" alt="A gif demonstrating placing Rings that follow a slope in Green Hill Zone 1. Rings are initially spawned in through the Add Group of Objects form, at which point the Align with Ground button is pressed and each ring snaps to the ground below it, along the slope. From there, the numpad is used to move each ring 16 pixels upwards, so that they lightly hover above the ground." />
+	<sup>Add in a group of Rings, snap 'em to the ground, use the numpad to move 'em up, and.. ta-da!-<br></sup>
+</p>
 
 #### Object Alignment
 
-talk about the other buttons
+TODO: talk about the other buttons
 
 ---
 
-Located above the Objects Toolbar, inside the general _Edit_ and _View_ menus at the top of the SonLVL-RSDK window, there are some extra features worth noting. Alongside the Undo and Redo buttons, there are also the Go To and Find menus.
+### Edit Menu
+
+Located above the Objects Toolbar, inside the general _Edit_ menu at the top of the SonLVL-RSDK window, there are some extra features worth noting. Alongside the Undo and Redo buttons, there are also the _Go To_ and _Find_ buttons.
 
 #### Go To...
 
-The _Go To_ shortcut is located under the _Edit_ menu, and allows you to instantly move the camera to either a certain position, or to focus on a given Entity Pos. The shortcut for bringing up the menu is _CTRL+G_.
+The _Go To_ shortcut allows you to instantly move the camera to either a certain position, or to focus on a given Entity Pos. The shortcut to bringing up this menu is _CTRL+G_.
+
+![image](https://github.com/user-attachments/assets/8fb806fb-0b8d-4ccb-8232-4c9ec3ff2c7a)
 
 #### Find...
 
-The _Find_ button is located under the _Edit_ menu, and allows you to search the entire stage for objects of a certain type. Once the form is closed with the _Find_ button, the camera will focus on the first found entity. The next found entity can be focused on with the _Find Next_ button, while the previous entity can be returned to with the _Find Previous_ shortcut.
+The _Find_ button allows you to search the entire stage for objects of a certain type. Once the form is closed with the _Find_ button, the camera will focus on the first found entity. The next found entity can be focused on with the _Find Next_ button, while the previous entity can be returned to with the _Find Previous_ shortcut.
+
+![image](https://github.com/user-attachments/assets/326eed58-bd5f-4410-9bcd-44efc0ef731a)
 
 Alternatively, instead of searching for objects one-by-one, the _Select All_ button on the form can be selected in order to select all objects in the stage that meet the current criteria. Doing so will tell you how many objects have been found, as well.
 
@@ -206,6 +216,36 @@ Alternatively, instead of searching for objects one-by-one, the _Select All_ but
 	<img src="https://github.com/user-attachments/assets/6c4b7044-b231-4655-a712-590efe699cb8" alt="A gif demonstrating the Select All feature. The Find form is opened, and set to search for Rings, revealing 165 Rings in Green Hill Zone 1. Each Ring is selected, and then promptly deleted." />
 	<sup>Ever felt like seeing how many Rings are in GHZ1 and then felt like deleting them all?<br></sup>
 </p>
+
+### View Menu
+
+Next to the _Edit_ menu, along the top bar of SonLVL-RSDK, the _View_ menu is located. The _View_ menu features many items that could be useful when editing a level.
+
+#### Objects above high plane
+
+By default, SonLVL-RSDK renders objects between "low" and "high" plane tiles, as evidenced by Rings and Monitors drawing behind certain trees in Green Hill Zone. However, in many cases, this may lead to objects being completely obscured by level terrain. If you wish to have objects rendered on top of _all_ level tiles, then checking this option will do just that. The keyboard shortcut for toggling this on-the-fly is simply _T_.
+
+#### HUD
+
+Screen Pos
+Layer Size
+Object Count
+
+#### Background Colour...
+
+
+
+#### Grid Colour...
+
+-Objects above high plane
+-HUD
+-Background Colour...
+-Grid Colour...
+-Layers
+  - Low, High
+-Collision
+  - Path 1, Path 2
+-Zoom
 
 ### Adding New Object Types
 
