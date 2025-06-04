@@ -188,9 +188,12 @@ If multiple objects are selected, each one will be moved individually, instead o
 	<sup>Add in a group of Rings, snap 'em to the ground, use the numpad to move 'em up, and.. ta-da!-<br></sup>
 </p>
 
+<!--
 #### Object Alignment
 
 TODO: talk about the other buttons
+
+-->
 
 ---
 
@@ -235,12 +238,13 @@ SonLVL-RSDK's HUD differs between every tab. In the Objects tab, it displays the
 
 ![image](https://github.com/user-attachments/assets/3006a5f3-2998-4f84-9a4d-2d4906de8365)
 
-
 #### Background Colour...
 
-
+The background colour can either be a colour from a fixed palette index, or it can be a constant colour that remains the same regardless of the current stage's palette. By default, the background colour for the level view is the 160th colour in the palette.
 
 #### Grid Colour...
+
+This option can be used to change the colour of the grid that appears when the `Show Grid` option is enabled.
 
 #### Layers
 
@@ -254,23 +258,20 @@ The _Layers_ menu can be used to toggle visibility of the high and low tile laye
 **Y**: Toggle low plane visibility<br>
 **U**: Toggle high plane visibility
 
+<!--
 #### Collision
 
-The _Collision_ menu can be used to preview the collision of the level, for both Plane A as well as Plane B.
+TODO: The _Collision_ menu can be used to preview the collision of the level, for both Plane A as well as Plane B.
+
+| None | Plane A | Plane B|
+| -------- | ------- | ------- |
+| ![image](https://github.com/user-attachments/assets/97229087-974f-40ad-8333-8ddeafc392c7) | ![image](https://github.com/user-attachments/assets/5f49afde-6721-442e-88b1-8eab894aede8) | ![image](https://github.com/user-attachments/assets/f41b0a7a-2b02-4d5d-a3a4-c79ef64ebe8c) |
+
+-->
 
 #### Zoom
 
-Self-explanatory, the _Zoom_ feature zooms in and out the level view
-
--Objects above high plane
--HUD
--Background Colour...
--Grid Colour...
--Layers
-  - Low, High
--Collision
-  - Path 1, Path 2
--Zoom
+Self-explanatory, the _Zoom_ feature zooms in and out the level view.
 
 ### Adding New Object Types
 
