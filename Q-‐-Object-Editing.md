@@ -23,18 +23,18 @@ The Objects Tab is split into four main sections:
 SonLVL-RSDK offers multiple ways to scroll around and explore the level. These methods are all consistent between the Objects, Foreground, and Background tabs:
 
 - **Scrollbars**<br>
-Located underneath and to the right of the level view, there are scrollbars that can be used.
+Located underneath and to the right of the level view, there are scrollbars that can be used to move the camera. The bottom scrollbar moves the camera horizontally, while the right scrollbar moves the camera vertically. Each scrollbar's range will automatically change with the current layer size.
 
 - **Mouse Scroll Wheel**<br>
-By default, scrolling moves the window horizontally.
-  - Hold **Shift** to scroll vertical, instead.
+By default, the scroll wheel moves the camera horizontally.
+  - Hold **Shift** to make it move the camera vertically, instead.
   - Hold **Ctrl** to increase scroll speed.
 
 - **Middle Mouse Button**<br>
-Click and hold the middle mouse button (scroll wheel), then drag the mouse to pan around freely.
+Click and hold the middle mouse button (scroll wheel), and then drag the mouse around to pan the camera freely.
 
 - **Arrow Keys**<br>
-Move the camera in tile-sized (16-pixel) steps:
+The arrow keys move the camera in tile-sized (16-pixel) steps, by default.
   - Hold **Shift** to move in larger, chunk-sized (128-pixel) steps.
   - Hold **Ctrl** to jump to the edge of the level in the pressed direction.
 
@@ -45,7 +45,6 @@ Move the camera in tile-sized (16-pixel) steps:
 
 There are several ways to place objects into a level in SonLVL-RSDK. The easiest way to add an object to a level is to simply drag the object from the Object Palette into the level view. This will apply default properties to the object, if applicable. 
 
-<!-- gif goes here of dragging a few Rings into Green Hill Zone Act 1? -->
 ![SonLVL-RSDK_zdyVi8pOEy](https://github.com/user-attachments/assets/d28a1378-c618-47bb-94e2-5508cb88659d)
 
 ---
@@ -76,7 +75,6 @@ Additionally, it can be useful to note SonLVL-RSDK's grid feature. It can be use
 
 In order to modify objects, the objects must first be selected. Objects can be selected by simply clicking them on the editor. Holding the Control key while clicking on an object will allow selecting multiple objects, instead of resetting the current selection. Alternatively, multiple objects can also be selected by clicking the mouse in an empty area and holding the mouse down, dragging it around to select all objects within an area. To move objects, simply click on a selected object and drag it around by using the mouse.
 
-<!-- demo gif showing both selecting objects as well as object movement - select a Monitor, then use the square/drag select to select a handful of rings, and then move all of them together at once. -->
 ![SonLVL-RSDK_knlm7MUj23](https://github.com/user-attachments/assets/e6cab883-73b4-4f52-ae58-fe7c98483baa)
 
 ---
@@ -147,7 +145,7 @@ SonLVL-RSDK supports copying, pasting, and cutting objects across a scene. To co
 In order to delete an object, simply right click it and click on `Delete`. This can also be done when multiple objects are selected. Alternatively, the `Delete` key can also be pressed to delete all currently selected objects.
 
 <p align="center">
-	<img src="https://github.com/user-attachments/assets/b7bfb7ae-59d9-43a9-8d42-97f2d8d123aa" alt="A gif demonstrating various objects from a section in Green Hill Zone." />
+	<img src="https://github.com/user-attachments/assets/b7bfb7ae-59d9-43a9-8d42-97f2d8d123aa" alt="A gif demonstrating deleting various objects from a section in Green Hill Zone." />
 	<sup>Don't think this really needs a demo, but.. doesn't hurt, right?<br></sup>
 </p>
 
