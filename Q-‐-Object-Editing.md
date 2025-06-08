@@ -256,16 +256,22 @@ The _Layers_ menu can be used to toggle visibility of the high and low tile laye
 **Y**: Toggle low plane visibility<br>
 **U**: Toggle high plane visibility
 
-<!--
 #### Collision
 
-TODO: The _Collision_ menu can be used to preview the collision of the level, for both Plane A as well as Plane B.
+The _Collision_ menu can be used to preview the collision of the level, for both Plane A as well as Plane B. The collision colours are as follows:
+
+- Black: All solid
+- White: Top solid
+- Yellow: Left/Right/Bottom Solid
+- Red: Top solid (No Grip)
+
+If a tile has no collision, then there is nothing extra drawn on top of it.
+
+[yeah](####Collision%20Alignment)
 
 | None | Plane A | Plane B|
 | -------- | ------- | ------- |
 | ![image](https://github.com/user-attachments/assets/97229087-974f-40ad-8333-8ddeafc392c7) | ![image](https://github.com/user-attachments/assets/5f49afde-6721-442e-88b1-8eab894aede8) | ![image](https://github.com/user-attachments/assets/f41b0a7a-2b02-4d5d-a3a4-c79ef64ebe8c) |
-
--->
 
 #### Zoom
 
