@@ -238,7 +238,9 @@ SonLVL-RSDK's HUD differs between every tab. In the Objects tab, it displays the
 
 #### Background Colour...
 
-The background colour can either be a colour from a fixed palette index, or it can be a constant colour that remains the same regardless of the current stage's palette. By default, the background colour for the level view is the 160th colour in the palette.
+The background colour can either be a colour from a fixed palette index, or it can be a constant colour that remains the same regardless of the current stage's palette. By default, the background colour for the level view is the 160th colour in the level palette.
+
+![image](https://github.com/user-attachments/assets/57147f6a-ec02-4abb-bf6b-bc64f537c137)
 
 #### Grid Colour...
 
@@ -279,12 +281,18 @@ Self-explanatory, the _Zoom_ feature zooms in and out the level view.
 
 ### Adding New Object Types
 
-In order to introduce new object types into the zone, whether they be objects from other zones or completely custom objects, the object type must be added to the stage's object list, first. This is done through the _Object List_ section located within the **Settings Tab**. Simply press the _Add_ button, and enter your object's script path and name. The _Browse..._ button can be used to select the object's script path from a list of all object scripts in the game instead of manually typing out the object's script path. However, do note that the object's name will still need to be entered manually - this name should match what the object is called in other zones, or else the object may not function properly. For custom objects, this is the object's `TypeName[]`. Once entered, you can return to the Objects tab, at which point the object will be at the bottom of the Object Palette and ready to be placed.
+In order to introduce new object types into the zone, whether they be objects from other zones or completely custom objects, the object type must be added to the stage's object list, first. This is done through the _Object List_ section located within the **Settings Tab**. Simply press the _Add_ button, and enter your object's script path and name. The _Browse..._ button can be used to select the object's script path from a list of all object scripts in the game instead of manually typing out the object's script path. However, do note that the object's name will still need to be entered manually - this name should match what the object is called in other zones, or else the object may not function properly. For custom objects, this is the object's `TypeName[]`. Once entered, you can return to the Objects tab, at which point the object will be at the bottom of the Object Palette and ready to be placed!
 
+![image](https://github.com/user-attachments/assets/b431d360-c5e5-47c8-9949-c892c334ecef)
+
+<details>
+<summary>Demonstration...</summary>
+<br>
 <p align="center">
 	<img src="https://github.com/user-attachments/assets/2933676f-a7a1-4672-8ea0-7a09ec1ae92b" alt="A gif demonstrating adding new object types to stages. This example features adding Marble Zone's fireballs into Green Hill Zone." />
 	<sup>Adding Marble Zone's fireballs into Green Hill..<br></sup>
 </p>
+</details>
 
 ### Extra Tips
 
