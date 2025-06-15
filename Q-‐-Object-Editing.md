@@ -307,6 +307,15 @@ If a tile has no collision, then nothing extra will be drawn on top of it. As pr
 
 Self-explanatory, the _Zoom_ feature zooms in and out the level view.
 
+#### Usage Counts
+
+The _Usage Counts_ button brings up a helpful form that shows how many of each object is in the current level, as well as how many are in the entire stage folder as a whole. This can be used to see things such as seeing if the level has enough Checkpoints, or tracking Rings counts of a stage.
+
+<p align="center">
+	<img src="https://github.com/user-attachments/assets/c8726cd3-9d29-41fc-8d08-4495156f13df" alt="A picture of the Usage Counts window, demonstrating the most used objects in Green Hill Zone 1." style="width:50%;" /><br>
+	<sup>The most-used items in Green Hill Zone Act 1.<br></sup>
+</p>
+
 ### Adding New Object Types
 
 In order to introduce new object types into the zone, whether they be objects from other zones or completely custom objects, the object type must be added to the stage's object list, first. This is done through the _Object List_ section located within the **Settings Tab**. Simply press the _Add_ button, and enter your object's script path and name. The _Browse..._ button can be used to select the object's script path from a list of all object scripts in the game instead of manually typing out the object's script path. However, do note that the object's name will still need to be entered manually - this name should match what the object is called in other zones, or else the object may not function properly. For custom objects, this is the object's `TypeName[]`. Once entered, you can return to the Objects tab, at which point the object will be at the bottom of the Object Palette and ready to be placed!
