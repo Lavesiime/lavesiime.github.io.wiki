@@ -67,7 +67,7 @@ Additionally, it can be useful to note SonLVL-RSDK's grid feature. It can be use
 
 > [!TIP]
 > To quickly manage the grid, the `K` key can be used to toggle snapping objects, and the `I` key can be used to toggle grid visibility.
-> To change grid size, the number row can be used (2 sets it to 2px, 3 sets it to 4px, etc, and 1 and 0 reset grid size to 1px).
+> To change grid size, the number row can be used (2 sets it to 2px, 3 sets it to 4px, etc, and 1 and 0 reset grid size to 1px). The `J` and `M` keys can be used to increase/decrease the current grid size respectively, as well.
 
 ![SonLVL-RSDK_hAKN2yDV47](https://github.com/user-attachments/assets/92aebed2-6f9d-4826-854a-4c301a2618b7)
 
@@ -155,7 +155,7 @@ The Objects Toolbar is located at the top of the Objects Tab. Alongside the prev
 
 #### Collision Alignment
 
-The first four buttons are for aligning objects with level collision, for cases such as making sure a Motobug starts on solid ground or having a Grabber hang from the ceiling.
+The first four buttons are for aligning objects with level collision, for cases such as making sure a Motobug starts on solid ground or having a Grabber hang from the ceiling. These buttons are only enabled if at least one object is selected.
 
 ![image](https://github.com/user-attachments/assets/1f127367-f335-4d94-95a3-48e02970e2ad)
 
@@ -186,12 +186,37 @@ If multiple objects are selected, each one will be moved individually, instead o
 	<sup>Add in a group of Rings, snap 'em to the ground, use the numpad to move 'em up, and.. ta-da!-<br></sup>
 </p>
 
-<!--
 #### Object Alignment
 
-TODO: talk about the other buttons
+Along with aligning objects with the ground, SonLVL-RSDK also offers several buttons for aligning objects with each other. These can be useful in cases such as arranging Oil Ocean Zone's Cannons, so that each one perfectly lines up with the next. The left side of the buttons are for aligning objects horizontally, while the right side of the buttons are for aligning objects vertically. These buttons are only enabled if two or more objects are selected.
 
--->
+![image](https://github.com/user-attachments/assets/62dfd5ce-bfe9-484a-a6fc-f1a048c1ecbc)
+
+As said before, on the left hand side, the buttons deal with aligning objects horizontally, or X axis-wise.
+- **Align Objects' Lefts** - Align the left side of each selected object with the leftmost object.
+- **Align Objects' Centers** - Align each object with the average between the leftmost and rightmost objects' positions.
+- **Align Objects' Rights** - Align the right side of each selected object with the rightmost object.
+
+For example, take this set of Rings:
+
+![image](https://github.com/user-attachments/assets/2d15544f-4059-4406-aa02-1e8222765632)
+
+Here are the effects that each of these buttons would have, when these Rings are selected:
+
+| Align Objects' Lefts | Align Objects' Centers | Align Objects' Rights |
+| -------- | ------- | ------- |
+| ![image](https://github.com/user-attachments/assets/3fbd2686-38d3-42f1-91e0-ccd998a339ab) | ![image](https://github.com/user-attachments/assets/d540a1eb-48e8-454f-a1b2-076574a0eb79) | ![image](https://github.com/user-attachments/assets/61e3f318-d408-4c47-ab0c-885c017ffdfb) |
+
+On the left hand side of the Objects Toolstrip, the buttons located there deal with aligning objects vertically, or Y axis-wise.
+- **Align Objects' Tops** - Align the top of each selected object with the highest object.
+- **Align Objects' Middles** - Align each object with the average between the highest and lowest objects' positions.
+- **Align Objects' Bottoms** - Align the bottom of each selected object with the lowest object.
+
+Once again, using the previous example of a row of Rings, here are the effects that each of these buttons would have:
+
+| Align Objects' Tops | Align Objects' Middles | Align Objects' Bottoms |
+| -------- | ------- | ------- |
+| ![image](https://github.com/user-attachments/assets/4f391900-f5c2-4360-ab6a-46328a34f3ed) | ![image](https://github.com/user-attachments/assets/f616cb5d-146f-4c10-abd9-4f461d6ae80d) | ![image](https://github.com/user-attachments/assets/f9adac39-439d-4422-a499-1da5ea2c605c) |
 
 ---
 
@@ -232,9 +257,14 @@ By default, SonLVL-RSDK renders objects between "low" and "high" plane tiles, as
 
 #### HUD
 
-SonLVL-RSDK's HUD differs between every tab. In the Objects tab, it displays the screen's current position, the size of the foreground, and the number of objects in the current stage. The _HUD_ option in the _View_ menu can be used to toggle the HUD on and off. The keyboard shortcut to do this is simply _O_.
+SonLVL-RSDK's HUD differs between every tab. In the Objects tab, it displays:
+- The screen's current position, in pixels.
+- The size of the foreground, in pixels.
+- And, the number of objects in the current stage, as well as the total number of objects allowed. By default, the cap is 1024 objects.
 
-![image](https://github.com/user-attachments/assets/3006a5f3-2998-4f84-9a4d-2d4906de8365)
+The _HUD_ option in the _View_ menu can be used to toggle the HUD on and off. The keyboard shortcut to do this is simply _O_.
+
+![image](https://github.com/user-attachments/assets/1936cf31-d7f8-4428-9acc-cbfe2b7d54a0)
 
 #### Background Colour...
 
@@ -248,7 +278,7 @@ This option can be used to change the colour of the grid that appears when the `
 
 #### Layers
 
-The _Layers_ menu can be used to toggle visibility of the high and low tile layers. This can be used to edit objects without having any of the foreground tiles visible at all, if desired. The following is a graph of all different possibilities, with the `Objects above high plane` option set to false:
+The _Layers_ menu can be used to toggle visibility of the high and low tile layers. This can be used to edit objects without having any of the foreground tiles visible at all, if desired. The following is a graph of all different possibilities, with the _Objects above high plane_ option set to false:
 
 |  |High Layer Enabled|High Layer Disabled|
 | -------- | ------- | ------- |
@@ -267,11 +297,9 @@ The _Collision_ menu can be used to preview the collision of the level, for both
 - Yellow: Left/Right/Bottom Solid
 - Red: Top solid (No Grip)
 
-If a tile has no collision, then there is nothing extra drawn on top of it.
+If a tile has no collision, then nothing extra will be drawn on top of it. As previously noted, if the _Plane B_ option is ticked, then the [Collision Alignment buttons](#Collision-Alignment) will align objects with Plane B collision instead of Plane A collision.
 
-[yeah](####Collision%20Alignment)
-
-| None | Plane A | Plane B|
+| None | Plane A | Plane B |
 | -------- | ------- | ------- |
 | ![image](https://github.com/user-attachments/assets/97229087-974f-40ad-8333-8ddeafc392c7) | ![image](https://github.com/user-attachments/assets/5f49afde-6721-442e-88b1-8eab894aede8) | ![image](https://github.com/user-attachments/assets/f41b0a7a-2b02-4d5d-a3a4-c79ef64ebe8c) |
 
