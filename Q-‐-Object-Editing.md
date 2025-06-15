@@ -45,7 +45,10 @@ The arrow keys move the camera in tile-sized (16-pixel) steps, by default.
 
 There are several ways to place objects into a level in SonLVL-RSDK. The easiest way to add an object to a level is to simply drag the object from the Object Palette into the level view. This will apply default properties to the object, if applicable. 
 
-![SonLVL-RSDK_zdyVi8pOEy](https://github.com/user-attachments/assets/d28a1378-c618-47bb-94e2-5508cb88659d)
+<p align="center">
+	<img src="https://github.com/user-attachments/assets/d28a1378-c618-47bb-94e2-5508cb88659d" alt="A gif demonstrating placing Rings into Green Hill Zone 1 by dragging them from the Object Palette and into the level view." />
+	<sup>Just click and drag 'em over, easy as that!-<br></sup>
+</p>
 
 ---
 
