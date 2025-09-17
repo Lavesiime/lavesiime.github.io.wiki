@@ -64,5 +64,3 @@ However, in the Background Tab, the Layer Toolbar is as follows:
 
 <img height="40" src="https://github.com/user-attachments/assets/e534a8d5-199e-4920-a14e-796b4b4d776b" />
 
-
-
