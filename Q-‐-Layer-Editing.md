@@ -67,7 +67,7 @@ Layout Sections are
 
 ### Layer Toolbar
 
-<img width="1044" height="245" alt="image" src="https://github.com/user-attachments/assets/0c8d4867-8c0d-47ba-a4be-e93788821e75" />
+<img alt="image" src="https://github.com/user-attachments/assets/0c8d4867-8c0d-47ba-a4be-e93788821e75" />
 
 The _Layout Toolbar_ is located at the top of the Foreground/Background Tabs. As you you may notice, its contents differ minorly between the two tabs.
 
