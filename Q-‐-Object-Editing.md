@@ -1,4 +1,4 @@
-One of SonLVL-RSDK's core features is its object editing system, used to manage things from rings to monitors to enemies and more. Paired with proper object definitions, objects can be placed, edited, and previewed with useful visualiations and indicators that reflect their in-game behavior.
+One of SonLVL-RSDK's core features is its object editing, used to manage things from rings to monitors to enemies and more. Paired with proper object definitions, objects can be placed, edited, and previewed with useful visualiations and indicators that reflect their in-game behvaiour.
 
 > [!WARNING]
 > If all objects are displayed as question marks (`?`) in the editor, it means their definitions aren't loading correctly. Make sure that you have set up SonLVL-RSDK properly, and that the `SonLVLObjDefs` folder is in the correct place.<br>
@@ -22,19 +22,15 @@ The Objects Tab is split into four main sections:
 
 SonLVL-RSDK offers multiple ways to scroll around and explore the level. These methods are all consistent between the Objects, Foreground, and Background tabs:
 
-- **Scrollbars**<br>
-Located underneath and to the right of the level view, there are scrollbars that can be used to move the camera. The bottom scrollbar moves the camera horizontally, while the right scrollbar moves the camera vertically. Each scrollbar's range will automatically change with the current layer size.
+- **Scrollbars** - Located underneath and to the right of the level view, there are scrollbars that can be used to move the camera. The bottom scrollbar moves the camera horizontally, while the right scrollbar moves the camera vertically. Each scrollbar's range will automatically change with the current layer size.
 
-- **Mouse Scroll Wheel**<br>
-By default, the scroll wheel moves the camera horizontally.
+- **Mouse Scroll Wheel** - By default, the scroll wheel moves the camera horizontally.
   - Hold **Shift** to make it move the camera vertically, instead.
   - Hold **Ctrl** to increase scroll speed.
 
-- **Middle Mouse Button**<br>
-Click and hold the middle mouse button (scroll wheel), and then drag the mouse around to pan the camera freely.
+- **Middle Mouse Button** - Click and hold the middle mouse button (scroll wheel), and then drag the mouse around to pan the camera freely.
 
-- **Arrow Keys**<br>
-The arrow keys move the camera in tile-sized (16-pixel) steps, by default.
+- **Arrow Keys** - The arrow keys move the camera in tile-sized (16-pixel) steps, by default.
   - Hold **Shift** to move in larger, chunk-sized (128-pixel) steps.
   - Hold **Ctrl** to jump to the edge of the level in the pressed direction.
 
@@ -53,6 +49,8 @@ There are several ways to place objects into a level in SonLVL-RSDK. The easiest
 ---
 
 Additionally, there are more advanced options to spawn in objects through right clicking anywhere in the level view. Doing so will bring up the Object Context Menu. From here, the two main buttons of focus are the "Add Object..." and the "Add Group of Objects..." buttons. The former spawns a single object at the position clicked, while the latter button will spawn several, evenly spaced objects. Upon pressing either button, the Add Object form will appear, where you can select which object type to spawn in. Depending on the object selected, a set of presets will be presented on the right as well.
+
+![image](https://github.com/user-attachments/assets/e472e6c6-ef73-4694-a552-ca20002b831d)
 
 When spawning a group of objects through "Add Group of Objects...", once the object type is selected, then another form will appear, asking for how many objects to spawn and the spacing between them. The "Columns" value will control how sets of objects to spawn in the horizontal direction (or left to right), while the "X Distance" will control how many pixels should be between each of these columns. On the other hand, the "Rows" value will control how many sets of objects to spawn in the vertical direction (or upwards to downwards). After you set the values you want, pressing OK will spawn in the objects.
 
@@ -86,9 +84,10 @@ Along with moving them, objects may also have additional properties on the right
 
 ![image](https://github.com/user-attachments/assets/a7bed243-6450-4d3a-b5b8-a9e45c6ade32)
 
-- _(EntityPos)_ - Read only. The index number of this object in the stage. Ranges from 32 (the first object) to 1056 (the last object).
+- _(EntityPos)_ - Read only. The index/slot number of this object in the stage. Ranges from 32 (the first object) to 1056 (the last object).
   - Corresponds to `Object.EntityNo` (RSDKv3) or `object.entityPos` (RSDKv4) in the object's script.
-  - The `D` and `C` keys can be used to decrease or increase the EntityPos of all selected objects, respectively.
+  - In RSDK, the Entity Pos of objects are often used to "link" objects together, such as a door being in the previous object slot right next to the button that's supposed to open it. See existing stages in your current game for proper examples.
+  - The `D` and `C` keys can be used to decrease or increase the Entity Pos of all selected objects, respectively.
 - _(Name)_ - Read only. The name of the object.
 - _(Script)_ - Read only. The path of the object's script file, relative to the `Data/Scripts/` folder.
 - _Position_ - The position of the object, in pixels. Can be edited for manually entering position values, as opposed to dragging the object around.
@@ -133,7 +132,7 @@ SonLVL-RSDK supports copying, pasting, and cutting objects across a scene. To co
 ![SonLVL-RSDK_Ynbd4QIbsg](https://github.com/user-attachments/assets/f578d88b-43a2-4965-8008-484932bc0642)
 
 > [!TIP]
-> SonLVL-RSDK supports copy pasting entities different windows, ie you can copy a ring formation from Sonic 2's Hidden Palace Zone into Sonic 1's Marble Zone by having two separate SonLVL-RSDK windows open. However, note that object types may be incorrect and need to be manually fixed, ie in Sonic CD Rings have a type of `8` while in Sonic 2 they have a type of `10`.
+> SonLVL-RSDK supports copy pasting entities between different windows, ie you can copy a ring formation from Sonic 2's Hidden Palace Zone into Sonic 1's Marble Zone by having two separate SonLVL-RSDK windows open. However, note that object types and properties may be incorrect, and would need to be manually fixed. For example, in Sonic CD Rings have a type of `8` while in Sonic 2 they have a type of `10`.
 > <details>
 > <summary>Demonstration...</summary>
 > <br>
@@ -300,7 +299,7 @@ The _Collision_ menu can be used to preview the collision of the level, for both
 - Yellow: Left/Right/Bottom Solid
 - Red: Top solid (No Grip)
 
-If a tile has no collision, then nothing extra will be drawn on top of it. As previously noted, if the _Plane B_ option is ticked, then the [Collision Alignment buttons](#Collision-Alignment) will align objects with Plane B collision instead of Plane A collision.
+If a tile has no collision, then nothing extra will be drawn on top of it. As previously noted, this can be used to make the [Collision Alignment buttons](#Collision-Alignment) align objects with Plane B collision rather than Plane A collision.
 
 | None | Plane A | Plane B |
 | -------- | ------- | ------- |
@@ -337,21 +336,82 @@ In order to introduce new object types into the zone, whether they be objects fr
 ### Extra Tips
 
 - Don't forget that SonLVL-RSDK supports undoing (and redoing) changes, so if you accidentally misplace an object or delete something you didn't want to, don't worry! Just press Edit>Undo (`CTRL`+`Z`), and the level will go right back to how it was before!
-  - However, do note that in levels with large amounts of complex objects, undo may take a moment sometimes.. apologies!-
 - When editing stages, pressing the `Play...` button under the `File` menu (or just pressing the `F5` key) will start the game directly to the stage currently opened in SonLVL-RSDK, as opposed to the Title Screen or Save Select menu. Use this frequently to get a feel for how your level plays!
 
-<!--
-- Useful keybord shortcuts:
-  - Collision view:
-    - **Q**: Disable collision view
-    - **W**: View collision for Path A
-    - **E**: View collision for Path B
-    - **R**: Toggle collision angle view
-  - **T**: Toggle objects above/below high plane.
-  - Y/U tile stuff
+<!--  - However, do note that in levels with large amounts of complex objects, undo may take a moment sometimes.. apologies!- -->
+
+<!-- TODO: finish this, there's a ton more
+
+Object Editing:
+Left click: Select an object or ring group. Hold Ctrl to select multiple objects.
+Left click empty area, drag: Select all objects within an area.
+Left click object, drag: Move object(s).
+Right click: Bring up a context menu.
 -->
+
+<details>
+
+<summary>Keyboard Shortcut Reference List... [Click]</summary>
+
+- Basics:
+  - **CTRL+S**: Save
+  - **CTRL+Z**: Undo
+  - **CTRL+Z**: Redo
+  - **O**: Toggle HUD
+- Level Navigation:
+  - **Arrow keys**: Move the camera by 16 pixels
+    - **Hold Shift**: Move in steps of 128 pixels
+    - **Hold Ctrl**: Jump to the edge of the level in the pressed direction
+  - **CTRL+F**: Find Objects
+    - **F3**: Find next object
+    - **Shift+F3**: Find previous object
+  - **CTRL+G**: Go To...
+- Collision view:
+  - **Q**: Disable collision view
+  - **W**: View collision for Path A
+  - **E**: View collision for Path B
+  - **R**: Toggle collision angle view
+- Layer view:
+  - **Y**: Toggle low plane visibility
+  - **U**: Toggle low plane visibility
+- Grid:
+  - **I**: Toggle grid visibility
+  - **K**: Toggle snapping objects to the grid
+  - **J**: Increase grid size
+  - **M**: Decrease grid size
+  - _Number row_: Set grid size:
+    - **1**/**0**: Reset grid size to 1px
+    - **2**: Set grid size to 2px
+    - **3**: Set grid size to 4px
+    - **4**: Set grid size to 8px
+    - **5**: Set grid size to 16px
+    - **6**: Set grid size to 32px
+    - **7**: Set grid size to 64px
+    - **8**: Set grid size to 128px
+    - **9**: Set grid size to 256px
+- Zoom:
+  - -: Zoom out.
+  - +: Zoom in.
+- Objects:
+  - **Double click**: Create a new object
+    - **Hold Shift**: Create a new group of objects
+  - **T**: Toggle objects above high plane
+  - **Ctrl+V**: Paste objects from clipboard
+  - **When objects are selected:**
+    - **A**: Decrease Type of all selected objects
+    - **Z**: Increase Type of all selected objects
+    - **S**: Decrease Property Value of all selected objects
+    - **X**: Increase Property Value of all selected objects
+    - **D**: Decrease Entity Pos of all selected objects
+    - **C**: Increase Entity Pos of all selected objects
+    - **Delete**: Delete selected objects
+    - **Ctrl+X**: Cut selected objects
+    - **Ctrl+C**: Copy selected objects
+
+</details>
+
 
 ### Related Pages
 
-- **Layer Editing** (imaginary link to page) - Learn how to modify the chunk layouts of levels in the Foreground and Background tabs.
-- **Object Definitions** (imaginary link to page) - Learn how to write new object definitions, for adding custom objects to the editor!
+- **Layer Editing** (imaginary link to page) - How to modify the chunk layouts of levels in the Foreground and Background tabs.
+- [**Object Definitions**](../Object-Definitions) - How to write new object definitions, for adding custom objects to the editor.
